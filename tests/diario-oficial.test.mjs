@@ -96,7 +96,7 @@ const sandbox = new Function(
   " construirReporte, construirAviso, opcionesCorreo, revisarDiarioOficial," +
   " enviarReporteAhora, instalarAgente, desinstalarAgente, leerSeccion, fetchSeccion," +
   " leerEdicion, seccionServida, leerDia, parseEdiciones, restarDias, diasAnteriores," +
-  " construirReportePeriodo," +
+  " construirReportePeriodo, partirEnCorreos, DO_MAX_CARACTERES_CORREO," +
   " DO_SECCIONES, DO_PROP_ULTIMO_ENVIO, DIGEST_TO, DIGEST_CC };"
 );
 const fns = sandbox(Utilities, UrlFetchApp, MailApp, PropertiesService, ScriptApp, Logger);
@@ -696,6 +696,47 @@ test("construirReportePeriodo: día que no se pudo leer queda a la vista", () =>
   assert.equal(r.subject, "📰 Diario Oficial 21-10-2026 al 22-10-2026 · 0 ediciones");
   assert.match(r.plain, /⚠️ No se pudieron leer las ediciones del 21-10-2026: HTTP 503\./);
   assert.match(r.plain, /22-10-2026: sin ediciones publicadas\./);
+});
+
+// ---------------------------------------------------------------------------
+// Correos largos divididos en partes
+// ---------------------------------------------------------------------------
+
+test("construirReportePeriodo: un reporte corto va en una sola parte", () => {
+  const r = fns.construirReportePeriodo([ediciones20()]);
+  assert.equal(r.partes.length, 1);
+  assert.equal(r.partes[0].subject, r.subject);
+  assert.equal(r.partes[0].html, r.html);
+});
+
+test("construirReportePeriodo: un reporte largo se divide en partes completas", () => {
+  // 140 normas generales sintéticas (CVE 8100000…), varias por organismo
+  // (dentro del tope DO_MAX_ITEMS_SECCION de 150 por sección).
+  let filas = "";
+  for (let i = 0; i < 140; i++) {
+    if (i % 7 === 0) filas += `<tr><td class="title4">MINISTERIO DE PRUEBA ${i}</td></tr>`;
+    filas += `<tr class="content"><td>Norma de prueba ${i} sobre un tema administrativo cualquiera</td>`
+      + `<td><a href="/publicaciones/2026/10/20/99999/01/${8100000 + i}.pdf">CVE-${8100000 + i}</a></td></tr>`;
+  }
+  const d = ediciones20();
+  d.ediciones[0].resultados[0] = { ...resultado("normas_generales", `<table>${filas}</table>`), url: "x" };
+  const r = fns.construirReportePeriodo([d]);
+  const n = r.partes.length;
+  assert.ok(n >= 2, "se divide (" + n + " partes)");
+  r.partes.forEach((p, i) => {
+    assert.ok(p.html.length <= fns.DO_MAX_CARACTERES_CORREO, `parte ${i + 1}: ${p.html.length} caracteres`);
+    assert.equal(p.subject, r.subject + ` (parte ${i + 1} de ${n})`);
+    assert.match(p.html, /<\/div>$/);
+  });
+  assert.match(r.partes[0].html, /⭐ Destacadas por tema/);
+  assert.match(r.partes[1].html, new RegExp(`— parte 2 de ${n}</h2><p[^>]*><i>Continuación: `));
+  assert.match(r.partes[n - 1].html, /Fuente primaria/);
+  assert.doesNotMatch(r.partes[0].html, /Fuente primaria/);
+  // Ninguna norma se pierde ni se repite entre partes.
+  const todas = r.partes.map((p) => p.html).join("");
+  for (let i = 0; i < 140; i++) {
+    assert.equal(todas.split(`CVE-${8100000 + i}<`).length - 1, 1, `CVE-${8100000 + i} aparece una vez`);
+  }
 });
 
 console.log(`\n${pass} pasaron, ${fail} fallaron`);

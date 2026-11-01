@@ -39,18 +39,21 @@ produce**. No resumas, no completes y no interpretes.
 2. El programa imprime un JSON, que también queda en `<salida>/resultado.json`, con:
    - `accion`: `"reporte"` o `"aviso"`;
    - `asunto`, `para` y `cc`;
-   - `archivos.html` y `archivos.texto`;
+   - `archivos.html` y `archivos.texto` (el reporte completo, como respaldo);
+   - `partes`: los correos a enviar, cada uno con `asunto` y `archivo`. Normalmente
+     hay una sola parte. Un reporte largo viene dividido en varias, de hasta unos
+     18.000 caracteres cada una, para que cada correo quepa en un envío;
    - `secciones` (edición de hoy) o `dias` (período): estado de lo leído.
 
-3. Lee **completo** `archivos.html`. Envía **un solo** correo con la herramienta de
-   Gmail `send_message`:
+3. Envía **un correo por cada elemento de `partes`**, en orden, con la herramienta de
+   Gmail `send_message`. Lee el archivo de cada parte justo antes de enviarla:
    - `to`: `para`;
    - `cc`: `cc`;
-   - `subject`: `asunto`, tal cual;
-   - `htmlBody`: el contenido exacto de `archivos.html`.
+   - `subject`: el `asunto` de esa parte, tal cual;
+   - `htmlBody`: el contenido exacto del `archivo` de esa parte.
 
-   No envíes `body`: `archivos.texto` es la misma información en texto plano y queda
-   solo como respaldo (así no se transcribe dos veces un reporte largo).
+   No envíes `archivos.html` entero si hay varias partes. No envíes `body`:
+   `archivos.texto` es la misma información en texto plano y queda solo como respaldo.
 
    Copia los archivos sin cambiar nada. No resumas, no traduzcas y no agregues
    comentarios, normas, CVE ni conclusiones.
@@ -76,7 +79,8 @@ produce**. No resumas, no completes y no interpretes.
 - **Bloqueo de red:** si el aviso dice que la red del entorno bloqueó el dominio,
   agrega a tu línea final que hay que permitir `www.diariooficial.interior.gob.cl` en
   Network access → Allowed domains del entorno.
-- **Un correo por ejecución.**
+- **Un correo por parte, y nada más.** Si una parte no se pudo enviar, reintenta solo
+  esa; no reenvíes las que ya salieron.
 
 ## Configuración
 

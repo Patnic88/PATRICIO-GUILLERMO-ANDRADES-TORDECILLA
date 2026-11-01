@@ -98,6 +98,11 @@ var DO_MAX_ITEMS_SECCION = 150;
 var DO_MAX_DESTACADAS_TEMA = 40;
 
 var DO_REINTENTOS = 3;
+
+// Tamaño máximo (en caracteres) del HTML de cada correo. Un reporte más largo
+// se divide en partes: en la rutina de Claude el HTML se copia a la
+// herramienta de Gmail, y correos de ~60.000 caracteres no alcanzaban a salir.
+var DO_MAX_CARACTERES_CORREO = 18000;
 var DO_PROP_ULTIMO_ENVIO = "diarioOficial.ultimoEnvio";
 
 // Textos que dependen de dónde corre el agente. El ejecutor de Claude
@@ -604,18 +609,16 @@ function agruparPorOrganismo(items) {
   return grupos;
 }
 
-var DO_ESTILO_CHIP = "background:#fdf3d8;color:#7a5b00;padding:1px 8px;border-radius:999px;margin-right:4px;font-size:11px;";
-
+// Marcado compacto: el reporte llega por correo y debe pesar poco.
 function chipsHtml(it) {
   return (it.temas || []).map(function (t) {
-    return '<span style="' + DO_ESTILO_CHIP + '">' + escapeHtml(t.tema) + '</span>';
-  }).join("");
+    return '<i style="color:#7a5b00">[' + escapeHtml(t.tema) + ']</i>';
+  }).join(" ");
 }
 
 function enlacePdfHtml(it) {
-  if (!it.pdfUrl) return '<span style="font-size:12px;color:#a0a8b3;">(sin enlace al PDF)</span>';
-  return '<a href="' + escapeHtml(it.pdfUrl) + '" style="font-size:12px;color:#1b5e9b;text-decoration:none;">📄 '
-    + escapeHtml(it.cve ? "CVE-" + it.cve : "PDF") + '</a>';
+  if (!it.pdfUrl) return '(sin enlace al PDF)';
+  return '<a href="' + escapeHtml(it.pdfUrl) + '">' + escapeHtml(it.cve ? "CVE-" + it.cve : "PDF") + '</a>';
 }
 
 function enlacePdfPlano(it) {
@@ -715,14 +718,16 @@ function construirReportePeriodo(dias) {
   });
   if (notas) P.push("");
 
-  var nDestacadas = agregarDestacadas(P, H, todos);
+  var cortes = []; // posiciones de H donde puede empezar otra parte del correo
+  var nDestacadas = agregarDestacadas(P, H, todos, cortes);
   ediciones.forEach(function (e) {
     var titulo = "Edición N° " + formatoEdicion(e.edicion) + " · " + e.fecha;
     P.push("", "########## " + titulo.toUpperCase() + " ##########");
-    H.push('<h2 style="margin:30px 0 4px;padding-top:10px;border-top:2px solid #1b5e9b;color:#1b5e9b;font-size:18px;">'
-      + escapeHtml(titulo) + '</h2>');
-    agregarSecciones(P, H, e.resultados, e.fecha);
+    cortes.push({ i: H.length, etiqueta: titulo });
+    H.push('<h2 style="margin:24px 0 4px;color:#1b5e9b;font-size:18px">' + escapeHtml(titulo) + '</h2>');
+    agregarSecciones(P, H, e.resultados, e.fecha, cortes, titulo);
   });
+  var finCuerpo = H.length;
   agregarPie(P, H);
 
   var subject = "📰 Diario Oficial " + rango + " · "
@@ -733,12 +738,54 @@ function construirReportePeriodo(dias) {
       : "");
   return {
     subject: subject, plain: P.join("\n"), html: H.join(""),
+    partes: partirEnCorreos(H, cortes, finCuerpo, subject, rango),
     ediciones: ediciones.length, destacadas: nDestacadas, generales: nGenerales
   };
 }
 
+/**
+ * Divide el HTML de un reporte en correos de hasta DO_MAX_CARACTERES_CORREO,
+ * cortando solo en `cortes` (inicio de una destacada, edición, sección o
+ * grupo de un organismo). Cada parte lleva su encabezado y el pie va en la
+ * última. Devuelve [{ subject, html }]; una sola parte si cabe entero.
+ */
+function partirEnCorreos(H, cortes, finCuerpo, subject, rango) {
+  var completo = H.join("");
+  if (completo.length <= DO_MAX_CARACTERES_CORREO) return [{ subject: subject, html: completo }];
+
+  var pie = H.slice(finCuerpo, H.length - 1).join(""); // sin el </div> final
+  var limites = [0].concat(cortes.map(function (c) { return c.i; }), [finCuerpo]);
+  var etiquetas = [""].concat(cortes.map(function (c) { return c.etiqueta; }));
+  var margen = 1500; // encabezado y cierre de cada parte
+  var grupos = [], actual = null;
+  for (var k = 0; k < limites.length - 1; k++) {
+    var tramo = H.slice(limites[k], limites[k + 1]).join("");
+    if (!tramo) continue;
+    if (actual && actual.html.length + tramo.length > DO_MAX_CARACTERES_CORREO - margen) {
+      grupos.push(actual);
+      actual = null;
+    }
+    if (!actual) actual = { html: "", etiqueta: etiquetas[k] };
+    actual.html += tramo;
+  }
+  if (actual) grupos.push(actual);
+
+  var n = grupos.length;
+  return grupos.map(function (g, idx) {
+    var k = idx + 1;
+    var cabecera = idx === 0 ? "" : DO_HTML_INICIO
+      + '<h2 style="margin:0 0 6px;color:#1b5e9b;">📰 Diario Oficial · ' + escapeHtml(rango)
+      + ' — parte ' + k + ' de ' + n + '</h2>'
+      + (g.etiqueta ? '<p style="color:#69707d;margin:0 0 12px"><i>Continuación: ' + escapeHtml(g.etiqueta) + '</i></p>' : '');
+    var cierre = k === n ? pie
+      : '<p style="color:#69707d"><i>Continúa en la parte ' + (k + 1) + ' de ' + n + '.</i></p>';
+    return { subject: subject + " (parte " + k + " de " + n + ")", html: cabecera + g.html + cierre + '</div>' };
+  });
+}
+
 /** Agrega "Destacadas por tema" a P/H. Devuelve cuántas publicaciones destaca. */
-function agregarDestacadas(P, H, resultados) {
+function agregarDestacadas(P, H, resultados, cortes) {
+  cortes = cortes || [];
   var porTema = {}, nDestacadas = 0;
   Object.keys(DO_TEMAS).forEach(function (t) { porTema[t] = []; });
   resultados.forEach(function (r) {
@@ -751,7 +798,7 @@ function agregarDestacadas(P, H, resultados) {
   });
 
   P.push("=== DESTACADAS POR TEMA (" + nDestacadas + ") ===");
-  H.push('<h3 style="margin:18px 0 8px;color:#14497a;border-bottom:1px solid #e3e8ef;padding-bottom:4px;">⭐ Destacadas por tema <span style="color:#69707d;font-weight:400;">(' + nDestacadas + ')</span></h3>');
+  H.push('<h3 style="margin:16px 0 6px;color:#14497a">⭐ Destacadas por tema (' + nDestacadas + ')</h3>');
   if (!nDestacadas) {
     P.push("Sin publicaciones que mencionen tus temas en las secciones revisadas.", "");
     H.push('<p style="color:#69707d;">Sin publicaciones que mencionen tus temas en las secciones revisadas.</p>');
@@ -760,18 +807,18 @@ function agregarDestacadas(P, H, resultados) {
     var lista = porTema[tema];
     if (!lista.length) return;
     P.push("-- " + tema + " (" + lista.length + ")");
-    H.push('<h4 style="margin:14px 0 6px;color:#1f2933;">' + escapeHtml(tema) + ' <span style="color:#69707d;font-weight:400;">(' + lista.length + ')</span></h4>');
+    cortes.push({ i: H.length, etiqueta: "Destacadas por tema" });
+    H.push('<h4 style="margin:12px 0 4px">' + escapeHtml(tema) + ' (' + lista.length + ')</h4>');
     lista.slice(0, DO_MAX_DESTACADAS_TEMA).forEach(function (d) {
       var it = d.item;
       var meta = [d.etiqueta, d.seccion, it.ministerio, it.organismo].filter(Boolean).join(" · ");
       var porque = it.temas.map(function (t) { return t.tema + ": \"" + t.palabra + "\""; }).join("; ");
       P.push("• " + it.titulo, "  " + meta, "  Coincide con " + porque, "  " + enlacePdfPlano(it), "");
-      H.push('<div style="margin:0 0 10px;padding:8px 12px;background:#f4f6f9;border-left:3px solid #7b5bbf;border-radius:6px;">'
-        + '<div style="font-size:11px;color:#69707d;">' + escapeHtml(meta) + '</div>'
-        + '<div style="font-size:14px;margin:2px 0 4px;">' + escapeHtml(it.titulo) + '</div>'
-        + '<div>' + chipsHtml(it) + ' <span style="font-size:11px;color:#69707d;">“'
-        + escapeHtml(it.temas.map(function (t) { return t.palabra; }).join("”, “")) + '”</span> · ' + enlacePdfHtml(it) + '</div>'
-        + '</div>');
+      cortes.push({ i: H.length, etiqueta: "Destacadas por tema" });
+      H.push('<p style="margin:0 0 8px;padding:6px 10px;background:#f4f6f9;border-left:3px solid #7b5bbf">'
+        + '<small style="color:#69707d">' + escapeHtml(meta) + '</small><br>' + escapeHtml(it.titulo) + '<br><small>'
+        + chipsHtml(it) + ' “' + escapeHtml(it.temas.map(function (t) { return t.palabra; }).join("”, “")) + '” · '
+        + enlacePdfHtml(it) + '</small></p>');
     });
     if (lista.length > DO_MAX_DESTACADAS_TEMA) {
       var masD = "… y " + (lista.length - DO_MAX_DESTACADAS_TEMA) + " más en la edición electrónica.";
@@ -783,7 +830,8 @@ function agregarDestacadas(P, H, resultados) {
 }
 
 /** Agrega a P/H cada sección de una edición (completa o filtrada por temas). */
-function agregarSecciones(P, H, resultados, fechaEd) {
+function agregarSecciones(P, H, resultados, fechaEd, cortes, tituloEd) {
+  cortes = cortes || [];
   var principal = resultados[0];
   resultados.forEach(function (r) {
     var sec = r.seccion;
@@ -796,9 +844,10 @@ function agregarSecciones(P, H, resultados, fechaEd) {
       : sec.modo === "filtrada" && r.estado === "ok" ? mostrar.length + " de " + r.items.length
       : String(r.items.length);
 
+    var contexto = (tituloEd ? tituloEd + " — " : "") + sec.nombre;
     P.push("=== " + sec.nombre.toUpperCase() + " (" + cuenta + ") ===");
-    H.push('<h3 style="margin:22px 0 8px;color:#14497a;border-bottom:1px solid #e3e8ef;padding-bottom:4px;">'
-      + escapeHtml(sec.nombre) + ' <span style="color:#69707d;font-weight:400;">(' + escapeHtml(cuenta) + ')</span></h3>');
+    cortes.push({ i: H.length, etiqueta: contexto });
+    H.push('<h3 style="margin:16px 0 6px;color:#14497a">' + escapeHtml(sec.nombre) + ' (' + escapeHtml(cuenta) + ')</h3>');
 
     if (fallida) {
       var fallo = "No se pudo leer esta sección: " + (r.error || r.estado) + ". Revísala en " + linkSec;
@@ -825,14 +874,16 @@ function agregarSecciones(P, H, resultados, fechaEd) {
     }
 
     agruparPorOrganismo(mostrar.slice(0, DO_MAX_ITEMS_SECCION)).forEach(function (g) {
+      cortes.push({ i: H.length, etiqueta: contexto });
       if (g.nombre) {
         P.push("-- " + g.nombre);
-        H.push('<div style="margin:12px 0 4px;font-size:12px;font-weight:600;color:#14497a;text-transform:uppercase;">' + escapeHtml(g.nombre) + '</div>');
+        H.push('<p style="margin:8px 0 2px;color:#14497a"><b>' + escapeHtml(g.nombre) + '</b></p>');
       }
-      H.push('<ul style="margin:0 0 8px;padding-left:18px;">');
+      H.push('<ul style="margin:0;padding-left:18px">');
       g.items.forEach(function (it) {
         P.push("• " + it.titulo, "  " + enlacePdfPlano(it));
-        H.push('<li style="margin:0 0 6px;font-size:13px;">' + escapeHtml(it.titulo) + ' ' + chipsHtml(it) + ' ' + enlacePdfHtml(it) + '</li>');
+        var chips = chipsHtml(it);
+        H.push('<li>' + escapeHtml(it.titulo) + ' ' + (chips ? chips + ' ' : '') + enlacePdfHtml(it) + '</li>');
       });
       H.push('</ul>');
     });

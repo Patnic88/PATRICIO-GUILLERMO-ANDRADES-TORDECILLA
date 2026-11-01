@@ -182,6 +182,9 @@ await test("CLI período: --dias-anteriores 2 lee todas las ediciones de los dos
   const texto = readFileSync(json.archivos.texto, "utf8");
   assert.match(texto, /19-10-2026: sin ediciones publicadas\./);
   assert.match(texto, /EDICIÓN N° 99\.999-B · 20-10-2026/);
+  assert.equal(json.partes.length, 1, "reporte corto: un solo correo");
+  assert.equal(json.partes[0].asunto, json.asunto);
+  assert.equal(json.partes[0].archivo, json.archivos.html);
 });
 
 await test("CLI período: sitio caído en todos los días → aviso", async () => {

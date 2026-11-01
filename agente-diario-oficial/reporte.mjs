@@ -200,9 +200,17 @@ function guardar(agente, salida, msg, datos) {
   const archivos = { html: join(salida, "reporte.html"), texto: join(salida, "reporte.txt") };
   writeFileSync(archivos.html, msg.html);
   writeFileSync(archivos.texto, msg.plain);
+  // Un correo por parte: los reportes largos vienen divididos para que cada
+  // correo quepa en un envío (ver DO_MAX_CARACTERES_CORREO).
+  const lote = msg.partes && msg.partes.length > 1 ? msg.partes : [{ subject: msg.subject, html: msg.html }];
+  const partes = lote.map((p, i) => {
+    const archivo = lote.length > 1 ? join(salida, `reporte-parte-${i + 1}.html`) : archivos.html;
+    if (lote.length > 1) writeFileSync(archivo, p.html);
+    return { asunto: p.subject, archivo, caracteres: p.html.length };
+  });
   const { para, cc } = agente.destinatarios();
   const { accion, ...resto } = datos;
-  const resumen = { accion, asunto: msg.subject, para: lista(para), cc: lista(cc), ...resto, archivos };
+  const resumen = { accion, asunto: msg.subject, para: lista(para), cc: lista(cc), ...resto, archivos, partes };
   writeFileSync(join(salida, "resultado.json"), JSON.stringify(resumen, null, 2));
   return resumen;
 }
