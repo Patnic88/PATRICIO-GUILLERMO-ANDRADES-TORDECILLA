@@ -1,0 +1,248 @@
+{
+  "area": "remuneraciones",
+  "actualizado_el": "2026-12-21",
+  "parametros": {
+    "tasa_cotizacion_salud": {
+      "valor": 0.07,
+      "unidad": "proporción",
+      "norma": "DL 3.500 de 1980 y DFL 1 de 2005 de Salud (cotización legal de salud)",
+      "fuente_url": "https://www.superdesalud.gob.cl/preguntas-frecuentes/cual-es-la-cotizacion-legal-para-salud-y-en-que-plazo-deben-ser-declaradas-y-pagadas/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Superintendencia de Salud (pregunta frecuente): la cotización legal para salud es el 7% de la remuneración o renta imponible, con el tope imponible mensual en UF del período (el tope se recibe en los indicadores, no se fija aquí). El artículo exacto de la ley queda [VERIFICAR en LeyChile]."
+    },
+    "afc_tasas": {
+      "valor": {
+        "indefinido": {
+          "trabajador": 0.006,
+          "empleador": 0.024
+        },
+        "plazo_fijo": {
+          "trabajador": 0,
+          "empleador": 0.03
+        }
+      },
+      "unidad": "proporción de la remuneración imponible con tope AFC",
+      "norma": "Ley 19.728 (seguro de cesantía)",
+      "fuente_url": "https://dt.gob.cl/portal/1628/w3-article-95309.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Dirección del Trabajo: indefinido 0,6% trabajador + 2,4% empleador; plazo fijo, obra o faena 3% empleador y trabajador liberado. No modelado aquí: término del aporte a la cuenta individual tras 11 años de relación laboral, trabajadores de casa particular y pensionados [VERIFICAR en Ley 19.728 y afc.cl]; en esos casos use la columna 'afc' = N o ajuste a mano."
+    },
+    "gratificacion_art50_porcentaje": {
+      "valor": 0.25,
+      "unidad": "proporción",
+      "norma": "Código del Trabajo, art. 50",
+      "fuente_url": "https://www.dt.gob.cl/legislacion/1624/w3-article-62430.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "25% de lo devengado en el ejercicio por remuneraciones mensuales."
+    },
+    "gratificacion_art50_tope_imm": {
+      "valor": 4.75,
+      "unidad": "ingresos mínimos mensuales por año",
+      "norma": "Código del Trabajo, art. 50",
+      "fuente_url": "https://www.dt.gob.cl/legislacion/1624/w3-article-113802.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Dirección del Trabajo: 25% de lo devengado con tope de 4,75 ingresos mínimos mensuales por año, pagadero en doce cuotas; el tope anual se determina con el IMM vigente al 31 de diciembre. El script paga el anticipo mensual con tope 4,75 x IMM / 12 y NO prorratea el tope por días trabajados ni reliquida a fin de año: [VERIFICAR: dictámenes DT sobre proporcionalidad del tope por ausencias o contrato de menos de un año, Ord. 4232/306 de 2000 citado en dt.gob.cl] y reliquidar a mano si el IMM cambió en el año."
+    },
+    "recargo_horas_extra": {
+      "valor": 0.5,
+      "unidad": "proporción",
+      "norma": "Código del Trabajo, art. 32",
+      "fuente_url": "https://dt.gob.cl/portal/1628/w3-article-60191.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Dirección del Trabajo (centro de consultas): calculado el valor de la hora ordinaria, se aumenta en 50% (o el recargo superior pactado)."
+    },
+    "dias_base_mes": {
+      "valor": 30,
+      "unidad": "días",
+      "norma": "Práctica de liquidación: sueldo mensual dividido por 30",
+      "fuente_url": "",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Solo se usa cuando un trabajador tiene días trabajados distintos de 30. [VERIFICAR: criterio de la Dirección del Trabajo para proporcionalidad por ausencias y meses de 28 o 31 días]."
+    },
+    "impuesto_unico_tramos_utm": {
+      "valor": [
+        {
+          "hasta_utm": 13.5,
+          "factor": 0,
+          "rebaja_utm": 0
+        },
+        {
+          "hasta_utm": 30,
+          "factor": 0.04,
+          "rebaja_utm": 0.54
+        },
+        {
+          "hasta_utm": 50,
+          "factor": 0.08,
+          "rebaja_utm": 1.74
+        },
+        {
+          "hasta_utm": 70,
+          "factor": 0.135,
+          "rebaja_utm": 4.49
+        },
+        {
+          "hasta_utm": 90,
+          "factor": 0.23,
+          "rebaja_utm": 11.14
+        },
+        {
+          "hasta_utm": 120,
+          "factor": 0.304,
+          "rebaja_utm": 17.8
+        },
+        {
+          "hasta_utm": 310,
+          "factor": 0.35,
+          "rebaja_utm": 23.32
+        },
+        {
+          "hasta_utm": null,
+          "factor": 0.4,
+          "rebaja_utm": 38.82
+        }
+      ],
+      "unidad": "UTM mensuales",
+      "norma": "Ley sobre Impuesto a la Renta (DL 824 de 1974, art. 1°), art. 43 N°1",
+      "fuente_url": "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Confirmado contra las tablas mensuales del SII de 2026 y 2027 (sii.cl/valores_y_fechas): exento hasta 13,5 UTM (967.261,50 con UTM 71.649; 988.726,50 con UTM 73.239); tramo superior factor 0,40 desde 310 UTM (22.211.190 y 22.704.090) con rebaja 38,82 UTM (2.781.414,18 y 2.843.137,98); tasa efectiva máxima del tramo 120-310 UTM = 27,48%, que solo calza con factor 0,35 y rebaja 23,32 UTM. Tramo 13,5-30 UTM con 4% y rebaja 0,54 en circular SII de 2025; tramo 70-90 UTM con 23% y rebaja 11,14 en sii.cl/siieduca. Las rebajas restantes (1,74; 4,49; 17,8) resultan de la continuidad entre tramos, que el script exige. La tabla oficial en pesos del SII puede diferir en $1 por redondeo. Revisar cada año si una ley modifica la escala."
+    },
+    "rebaja_salud_tope_proporcion": {
+      "valor": 0.07,
+      "unidad": "proporción del tope imponible",
+      "norma": "Ley sobre Impuesto a la Renta, art. 42 N°1",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_1468.htm",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "La cotización de salud (7% más adicional pactado en isapre) se rebaja de la base del impuesto único hasta el 7% del tope imponible mensual en UF. [VERIFICAR: redacción vigente del art. 42 N°1 LIR y la FAQ del SII citada]."
+    },
+    "apv_tope_mensual_uf": {
+      "valor": 50,
+      "unidad": "UF",
+      "norma": "Ley sobre Impuesto a la Renta, art. 42 bis",
+      "fuente_url": "https://www.sii.cl/renta/suplemento/2006/pag_n070.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "SII (suplementos y oficios de 2002 a 2012): el APV descontado por el empleador rebaja la base del impuesto único hasta 50 UF mensuales (UF del último día del mes del descuento), con límite anual conjunto de 600 UF. Fuentes antiguas: [VERIFICAR vigencia en el art. 42 bis LIR, LeyChile]. El script no controla el límite anual de 600 UF."
+    },
+    "cotizacion_empleador_ley_21735": {
+      "valor": [
+        {
+          "desde": "2025-08",
+          "hasta": "2026-07",
+          "total": 0.01,
+          "cuenta_individual": 0.001,
+          "seguro_social": 0.009,
+          "incluye_sis": false
+        },
+        {
+          "desde": "2026-08",
+          "hasta": "2027-07",
+          "total": 0.035,
+          "cuenta_individual": 0.001,
+          "seguro_social": 0.034,
+          "incluye_sis": true
+        }
+      ],
+      "unidad": "proporción de la remuneración imponible",
+      "norma": "Ley 21.735 (reforma previsional), disposiciones transitorias sobre gradualidad",
+      "fuente_url": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10906.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Superintendencia de Pensiones y Ministerio de Hacienda: 1% desde la remuneración de agosto de 2025 (0,1% a la cuenta individual en la AFP y 0,9% al Fondo Autónomo de Protección Previsional, FAPP), con el SIS pagado aparte. Desde agosto de 2026 y hasta julio de 2027, 3,5%: 0,1% cuenta individual, 0,9% cotización con rentabilidad protegida y 2,5% Seguro Social; desde agosto de 2026 el SIS se recauda por el IPS y se transfiere al FAPP, imputado a esta cotización (deja de pagarse aparte). 'seguro_social' agrupa todo lo que no va a la cuenta individual. El artículo transitorio exacto queda [VERIFICAR en LeyChile]."
+    },
+    "cotizacion_empleador_ley_21735_futuro": {
+      "valor": [
+        {
+          "desde": "2027-08",
+          "hasta": "2028-07",
+          "total": 0.0425,
+          "cuenta_individual": 0.0025,
+          "seguro_social": 0.04,
+          "incluye_sis": true
+        }
+      ],
+      "unidad": "proporción de la remuneración imponible",
+      "norma": "Ley 21.735, gradualidad",
+      "fuente_url": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10964.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Superintendencia de Pensiones: 0,25% a la cuenta individual entre agosto de 2027 y julio de 2028 (1,00% entre agosto de 2028 y julio de 2029). Tabla de Hacienda: agosto 2027 a julio 2028 = 0,25% + 1,5% rentabilidad protegida + 2,5% Seguro Social (SIS incluido) = 4,25%. NO se cargaron los tramos desde agosto de 2028 (5% según fuente secundaria, hasta 8,5% en 2033): [VERIFICAR tabla completa en spensiones.cl, hacienda.cl o Ley 21.735 en LeyChile] y agregarlos aquí antes de liquidar esos períodos; hasta entonces el script se detiene."
+    },
+    "codigo_f29_impuesto_unico": {
+      "valor": 48,
+      "unidad": "código",
+      "norma": "Formulario 29 SII",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0992.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Pregunta frecuente del SII: el impuesto único de segunda categoría retenido a los trabajadores se declara en la línea 60, código 48, del F29 (el número de línea cambia entre versiones del formulario; el código es el dato estable)."
+    },
+    "plazo_pago_cotizaciones": {
+      "valor": {
+        "dia_limite": 10,
+        "dia_limite_pago_electronico": 13
+      },
+      "unidad": "día del mes siguiente",
+      "norma": "DL 3.500 de 1980, art. 19",
+      "fuente_url": "https://www.spensiones.cl/portal/compendio/596/w3-propertyvalue-2908.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Compendios de la Superintendencia de Pensiones y de SUSESO: declaración y pago dentro de los 10 primeros días del mes siguiente (se prorroga al primer día hábil si el día 10 es sábado, domingo o festivo); con declaración y pago electrónicos, hasta el día 13 aunque sea inhábil. No lo usa el script; sirve a la referencia."
+    },
+    "plazo_lre": {
+      "valor": {
+        "dia_limite": 15
+      },
+      "unidad": "día del mes siguiente al pago de las remuneraciones",
+      "norma": "Código del Trabajo, art. 62 y art. 62 bis; Dictamen DT 877/006 de 2021",
+      "fuente_url": "https://dt.gob.cl/portal/1626/w3-article-119843.html",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fuentes discrepan: resúmenes del Dictamen DT 877/006 de 10-03-2021 indican 'día 15 del mes calendario siguiente a aquel en que se pagaron las remuneraciones' (prórroga al día hábil siguiente si es domingo o festivo); ChileAtiende dice '15 días hábiles del mes siguiente'. [VERIFICAR en el dictamen, dt.gob.cl]. No lo usa el script."
+    },
+    "codigos_lre": {
+      "valor": {
+        "total_haberes": 5201,
+        "total_descuentos": 5301,
+        "liquido": 5501,
+        "total_aportes_empleador": 5410,
+        "cotizacion_afp": 3141,
+        "salud_7": 3143,
+        "salud_adicional": 3144,
+        "afc_trabajador": 3151,
+        "impuesto_unico": 3161,
+        "afc_empleador": 4151,
+        "mutual": 4152,
+        "sis_y_seguro_social": 4155
+      },
+      "unidad": "código de concepto LRE",
+      "norma": "Suplemento del Libro de Remuneraciones Electrónico (Dirección del Trabajo)",
+      "fuente_url": "https://static-content.api.dirtrab.cl/dt-docs/lre/lre_suplemento.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Códigos tomados del skill asientos-remuneraciones-lre-dt (cruce del usuario con Previred, septiembre 2026); no releídos hoy en el suplemento. Solo rotulan el cuadro de control."
+    },
+    "valor_hora_ordinaria": {
+      "valor": {
+        "dias_mes": 30,
+        "dias_periodo": 28,
+        "semanas_periodo": 4
+      },
+      "unidad": "fórmula: sueldo / dias_mes x dias_periodo / (jornada semanal x semanas_periodo)",
+      "norma": "Código del Trabajo, art. 32 (doctrina de la Dirección del Trabajo sobre valor de la hora ordinaria)",
+      "fuente_url": "https://dt.gob.cl/portal/1628/w3-article-60191.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Dirección del Trabajo: sueldo mensual dividido por 30, multiplicado por 28 y dividido por las horas de cuatro semanas (168 con jornada de 42 horas; 176 con 44; 160 con 40). La jornada semanal se informa por trabajador en la nómina (Ley 21.561: 44 horas desde abril de 2024, 42 desde el 26 de abril de 2026 y 40 desde abril de 2028 [VERIFICAR fechas exactas en LeyChile]). La base es el sueldo; si el contrato tiene otros estipendios fijos que la integren, usar la columna monto_horas_extra."
+    }
+  }
+}

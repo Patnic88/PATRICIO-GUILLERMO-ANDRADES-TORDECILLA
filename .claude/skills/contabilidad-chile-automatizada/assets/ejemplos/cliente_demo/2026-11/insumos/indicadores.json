@@ -1,0 +1,15 @@
+{
+  "_rotulo": "VALORES FICTICIOS DE EJEMPLO. No corresponden a ningún mes real. En un cierre real se toman de los Indicadores Previsionales de Previred y de sii.cl (UTM) del período.",
+  "periodo": "2026-11",
+  "fuente": "FICTICIO DE EJEMPLO (cliente_demo)",
+  "uf": 40000,
+  "utm": 70000,
+  "sueldo_minimo": 500000,
+  "tope_imponible_afp_uf": 90,
+  "tope_imponible_afc_uf": 135,
+  "tasa_sis": 0.015,
+  "tasa_mutual": 0.01,
+  "tasas_afp": {
+    "capital": 0.1
+  }
+}

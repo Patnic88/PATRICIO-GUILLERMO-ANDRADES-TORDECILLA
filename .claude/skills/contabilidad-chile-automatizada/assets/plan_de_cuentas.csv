@@ -1,0 +1,68 @@
+codigo;nombre;tipo;naturaleza
+1101;Caja;activo;deudora
+1102;Banco;activo;deudora
+1103;Clientes;activo;deudora
+1104;Documentos por cobrar;activo;deudora
+1105;Deudores varios;activo;deudora
+1106;Existencias;activo;deudora
+1107;IVA crédito fiscal;activo;deudora
+1108;PPM por recuperar;activo;deudora
+1109;Remanente crédito fiscal;activo;deudora
+1110;Anticipos a proveedores;activo;deudora
+1111;Anticipos de remuneraciones;activo;deudora
+1112;Impuestos por recuperar;activo;deudora
+1201;Terrenos;activo;deudora
+1202;Construcciones;activo;deudora
+1203;Maquinarias y equipos;activo;deudora
+1204;Vehículos;activo;deudora
+1205;Muebles y útiles;activo;deudora
+1206;Equipos computacionales;activo;deudora
+1290;Depreciación acumulada;activo;acreedora
+1301;Intangibles;activo;deudora
+2101;Proveedores;pasivo;acreedora
+2102;Honorarios por pagar;pasivo;acreedora
+2103;Remuneraciones por pagar;pasivo;acreedora
+2104;Cotizaciones previsionales por pagar;pasivo;acreedora
+2105;IVA débito fiscal;pasivo;acreedora
+2106;Retención impuesto único trabajadores;pasivo;acreedora
+2107;Retención honorarios;pasivo;acreedora
+2108;PPM por pagar;pasivo;acreedora
+2109;Impuestos por pagar;pasivo;acreedora
+2110;Obligaciones con bancos corto plazo;pasivo;acreedora
+2111;Acreedores varios;pasivo;acreedora
+2112;Provisión vacaciones;pasivo;acreedora
+2113;Impuesto a la renta por pagar;pasivo;acreedora
+2114;Otros impuestos retenidos y recargos;pasivo;acreedora
+2201;Obligaciones con bancos largo plazo;pasivo;acreedora
+2202;Provisión indemnización años de servicio;pasivo;acreedora
+3101;Capital;patrimonio;acreedora
+3102;Revalorización capital propio;patrimonio;acreedora
+3103;Utilidades acumuladas;patrimonio;acreedora
+3104;Pérdidas acumuladas;patrimonio;deudora
+3105;Retiros y dividendos;patrimonio;deudora
+3106;Resultado del ejercicio;patrimonio;acreedora
+4101;Ventas afectas;ingreso;acreedora
+4102;Ventas exentas;ingreso;acreedora
+4103;Ingresos por servicios;ingreso;acreedora
+4201;Otros ingresos;ingreso;acreedora
+4202;Ingresos financieros;ingreso;acreedora
+4203;Corrección monetaria (abono);ingreso;acreedora
+5101;Costo de ventas;gasto;deudora
+5102;Compras;gasto;deudora
+5201;Remuneraciones;gasto;deudora
+5202;Leyes sociales (aporte empleador);gasto;deudora
+5203;Honorarios;gasto;deudora
+5204;Arriendos;gasto;deudora
+5205;Servicios básicos;gasto;deudora
+5206;Gastos generales;gasto;deudora
+5207;Depreciación del ejercicio;gasto;deudora
+5208;Gastos financieros;gasto;deudora
+5209;IVA no recuperable;gasto;deudora
+5210;Combustibles;gasto;deudora
+5211;Mantención y reparaciones;gasto;deudora
+5212;Seguros;gasto;deudora
+5213;Patentes y contribuciones;gasto;deudora
+5214;Multas e intereses;gasto;deudora
+5215;Indemnizaciones;gasto;deudora
+5301;Corrección monetaria (cargo);gasto;deudora
+5401;Impuesto a la renta;gasto;deudora

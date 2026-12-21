@@ -1,0 +1,203 @@
+{
+  "area": "activo_fijo",
+  "actualizado_el": "2026-12-20",
+  "nota_general": "La vida útil de cada bien NO está aquí: la entrega el usuario por activo, tomada de la tabla vigente del SII (Res. Ex. N° 43 de 2002 y modificaciones). IPC y factores de corrección monetaria se reciben como archivo del período. Revisión del 2026-12-20: los parámetros 'verificado' se confirmaron en documentos de sii.cl (resoluciones, circulares, oficios y preguntas frecuentes), no en el texto consolidado de la LIR en bcn.cl, que no se pudo abrir. La Ley 21.850 (D.O. 17.10.2026, vigente desde el 01.11.2026) modificó la LIR; los resúmenes consultados (fuentes secundarias) no mencionan cambios en depreciación ni en corrección monetaria, pero su texto no se leyó: confirmar en bcn.cl antes de un cierre.",
+  "parametros": {
+    "tabla_vida_util_referencia": {
+      "valor": "Resolución Exenta SII N° 43, de 26.12.2002, vigente desde 01.01.2003; modificada, entre otras, por Res. Ex. SII N° 56, de 09.06.2021 (vehículos eléctricos o híbridos con recarga exterior y cero emisiones)",
+      "unidad": "cita",
+      "norma": "LIR (DL 824 de 1974, art. 1°), art. 31 N° 5; Res. Ex. SII N° 43 de 2002",
+      "fuente_url": "https://www.sii.cl/documentos/resoluciones/2002/reso43.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2003-01-01",
+      "nota": "Tabla publicada en https://www.sii.cl/valores_y_fechas/tabla_vida_util_activo_inmovilizado.html. No se reproduce en el skill. Res. 56 de 2021 confirmada en https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso56.pdf. Falta revisar si hay modificaciones posteriores a 2021."
+    },
+    "acelerada_divisor_vida_util": {
+      "valor": 3,
+      "unidad": "divisor de la vida útil normal",
+      "norma": "LIR art. 31 N° 5 (depreciación acelerada: un tercio de la vida útil fijada por el SII, bienes nuevos o internados)",
+      "fuente_url": "https://www.sii.cl/documentos/resoluciones/2002/reso43.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Confirmado en Res. Ex. SII N° 43 de 2002 y Circular SII N° 6 de 2003. La tabla del SII trae la columna de vida útil acelerada; se prefiere informarla por activo. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "acelerada_truncar_a_anios_enteros": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 31 N° 5; Res. Ex. SII N° 43 de 2002 (columna de depreciación acelerada)",
+      "fuente_url": "https://www.sii.cl/valores_y_fechas/tabla_vida_util_activo_inmovilizado.html",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Solo se usa si el activo no trae su vida útil acelerada. Inferido de la propia tabla del SII, que trae años enteros truncados (80 -> 26; 10 -> 3; 7 -> 2; 3 -> 1); no se leyó la frase del texto legal sobre los decimales. Ante la duda, informar la vida acelerada por activo."
+    },
+    "acelerada_vida_util_minima_anios": {
+      "valor": 3,
+      "unidad": "años de vida útil total mínima para acogerse",
+      "norma": "LIR art. 31 N° 5 (modificado por Ley 19.840, D.O. 23.11.2002: rebaja de 5 a 3 años); Res. Ex. SII N° 43 de 2002; Circular SII N° 6 de 2003",
+      "fuente_url": "https://www.sii.cl/documentos/resoluciones/2002/reso43.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Res. Ex. 43 de 2002 y Circular 6 de 2003 (sii.cl): no pueden acogerse los bienes nuevos o internados cuya vida útil total sea inferior a tres años. No se releyó el texto consolidado vigente en bcn.cl. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "bis_tramo1_tope_ingresos_uf": {
+      "valor": 25000,
+      "unidad": "UF, promedio anual de ingresos del giro de los 3 ejercicios anteriores",
+      "norma": "LIR art. 31 N° 5 bis, inciso primero",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2014-10-01",
+      "nota": "Confirmado en Oficio SII N° 3352 de 2016. Releer el texto vigente en bcn.cl antes de aplicar a un caso. Circular SII N° 53 de 2020 mantiene el tope de 100.000 UF tras la Ley 21.210. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "bis_tramo1_vida_util_anios": {
+      "valor": 1,
+      "unidad": "años",
+      "norma": "LIR art. 31 N° 5 bis, inciso primero",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2014-10-01",
+      "nota": ""
+    },
+    "bis_tramo1_admite_bienes_usados": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 31 N° 5 bis, inciso primero; Circular SII N° 62 de 2014; Oficio SII N° 3352 de 2016",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Documentos del SII: vida útil de un año 'sea que se trate de bienes nuevos o usados'. Fuentes de 2014-2016; no se releyó el texto consolidado vigente. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "bis_tramo2_tope_ingresos_uf": {
+      "valor": 100000,
+      "unidad": "UF, promedio anual de ingresos del giro de los 3 ejercicios anteriores",
+      "norma": "LIR art. 31 N° 5 bis, inciso segundo",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2014-10-01",
+      "nota": "Tramo superior a 25.000 UF y hasta 100.000 UF; solo bienes nuevos o importados. Circular SII N° 53 de 2020 mantiene el tope de 100.000 UF tras la Ley 21.210. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "bis_tramo2_divisor_vida_util": {
+      "valor": 10,
+      "unidad": "divisor de la vida útil normal",
+      "norma": "LIR art. 31 N° 5 bis, inciso segundo",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2014-10-01",
+      "nota": ""
+    },
+    "bis_vida_util_minima_anios": {
+      "valor": 1,
+      "unidad": "años",
+      "norma": "LIR art. 31 N° 5 bis, inciso segundo",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "El décimo de la vida útil no puede resultar inferior a un año."
+    },
+    "bis_tramo2_truncar_a_anios_enteros": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 31 N° 5 bis, inciso segundo; Circular SII N° 62 de 2014; Oficio SII N° 3352 de 2016",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Documentos del SII: al dividir la vida útil por 10 no se consideran los decimales y el resultado no puede ser menor a un año. Fuentes de 2014-2016; no se releyó el texto consolidado vigente. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "bis_vigencia_desde": {
+      "valor": "2014-10-01",
+      "unidad": "fecha (bienes adquiridos o terminados de construir desde esta fecha)",
+      "norma": "Ley 20.780, que incorporó el N° 5 bis al art. 31 LIR",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja3352.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "propyme_depreciacion_instantanea": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 14 letra D) N° 3 (régimen Pro Pyme general)",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_8805.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2020-01-01",
+      "nota": "SII (preguntas frecuentes y Circular N° 62 de 2020): deprecia sus activos físicos del activo inmovilizado de manera instantánea e íntegra en el mismo ejercicio comercial en que sean adquiridos o fabricados; el régimen opera sobre ingresos percibidos y gastos pagados, de modo que el bien debe estar pagado para rebajarse. Falta confirmar la letra exacta del N° 3. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "propyme_liberado_correccion_monetaria": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 14 letra D) N° 3 letra c) (según Circular SII N° 62 de 2020)",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_8805.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "vigencia_desde": "2020-01-01",
+      "nota": "SII: liberadas de aplicar la corrección monetaria del art. 41. El Oficio SII N° 1996 de 29.06.2022 figura en el índice de jurisprudencia del SII con la materia 'aplicación de corrección monetaria a contribuyentes sujetos al régimen pro pyme'; su texto no se leyó, por lo que no se afirma si la liberación es obligatoria u opcional. No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "transparente_liberado_correccion_y_depreciacion": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 14 letra D) N° 8 (régimen de transparencia tributaria)",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Dato recordado: liberados de contabilidad completa y de corrección monetaria; tributan sobre ingresos percibidos y egresos pagados. La guía práctica de renta del SII describe que el régimen 'aplica depreciación instantánea del activo fijo' (el bien pagado se rebaja como egreso). Texto legal no leído."
+    },
+    "valor_registro_bien_depreciado_instantaneamente_pesos": {
+      "valor": 1,
+      "unidad": "pesos",
+      "norma": "Regímenes transitorios de depreciación instantánea (Ley 21.210, arts. transitorios; Circular SII N° 11 de 2021)",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7603.htm",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Confirmado en sii.cl SOLO para los regímenes transitorios de la Ley 21.210 (el bien queda valorado en $1, sin corrección monetaria). El script lo aplica también a la depreciación instantánea Pro Pyme del art. 14 D N° 3, para la que no se encontró fuente oficial: por eso queda por verificar."
+    },
+    "fraccion_de_mes_cuenta_como_mes_completo": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 31 N° 5; instrucciones del SII sobre cuota proporcional a los meses de uso",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2020/circu53.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Los resultados de búsqueda atribuyen el criterio (cuota en proporción a los meses de uso, toda fracción de mes como mes completo) al Oficio SII N° 3352 de 2016 y a la Circular SII N° 53 de 2020, a propósito del art. 31 N° 5 bis; no se abrieron los documentos ni se confirmó que rija igual para la depreciación normal del N° 5."
+    },
+    "instantanea_transitoria_habilitada": {
+      "valor": false,
+      "unidad": "booleano",
+      "norma": "Ley 21.210, arts. 21 y 22 transitorios; Ley 21.256 (regímenes transitorios de depreciación instantánea)",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7603.htm",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Opción desactivada. Según preguntas frecuentes del SII, los regímenes transitorios de la Ley 21.210 (arts. 21 y 22 transitorios) y el art. 22 transitorio bis (Ley 21.256) cubrieron adquisiciones hasta 2021-2022. No se confirmó ninguno vigente para adquisiciones de 2026; la Ley 21.850 (D.O. 17.10.2026) no se leyó. Habilitar solo tras verificar ley, plazo y requisitos."
+    },
+    "cm_desfase_meses_ipc": {
+      "valor": 1,
+      "unidad": "meses (IPC del mes anterior al de adquisición y del mes anterior al del balance)",
+      "norma": "LIR art. 41 N° 2 (bienes adquiridos en el ejercicio) y N° 1 inciso primero (saldos iniciales)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/leyimpuestoalarenta.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Texto de la LIR publicado en sii.cl, art. 41 N° 2: los bienes adquiridos durante el ejercicio se reajustan por la variación del índice entre el último día del mes anterior al de adquisición y el último día del mes anterior al balance. Para los saldos iniciales el N° 2 remite al porcentaje del N° 1 inciso primero, cuyo texto no se citó en la búsqueda: el script usa el mes anterior al cierre previo (noviembre a noviembre en ejercicios de año calendario). No se leyó el texto de la Ley 21.850 (D.O. 17.10.2026); los resúmenes consultados no mencionan cambios en esta materia."
+    },
+    "cm_decimales_porcentaje": {
+      "valor": 1,
+      "unidad": "decimales del porcentaje de variación del IPC",
+      "norma": "Práctica del SII al publicar los porcentajes de corrección monetaria",
+      "fuente_url": "https://www.sii.cl/valores_y_fechas/index_valores_y_fechas.html",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Solo se usa al calcular desde índices (--ipc). Con --factores se usa el porcentaje publicado tal cual."
+    },
+    "cm_variacion_negativa_es_cero": {
+      "valor": true,
+      "unidad": "booleano",
+      "norma": "LIR art. 41; criterio del SII para variaciones negativas del IPC",
+      "fuente_url": "https://www.sii.cl/valores_y_fechas/index_valores_y_fechas.html",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Dato recordado, no confirmado en la búsqueda."
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "area": "iva",
+  "actualizado_el": "2026-12-20",
+  "descripcion": "Parámetros de IVA, RCV y F29. 'verificado' = confirmado el 2026-12-20, en dos pasadas independientes (constructor y revisor), en extractos de búsqueda de fuente oficial (sii.cl, bcn.cl). No se abrieron los documentos completos (acceso directo bloqueado en el entorno): antes de declarar, manda el formulario vigente a la vista.",
+  "configuracion": {
+    "_nota": "Ajustes operativos, no normativos. Se pueden sustituir por argumento.",
+    "tolerancia_iva_pesos": 2,
+    "cuentas": {
+      "clientes": "1103",
+      "caja": "1101",
+      "ventas_afectas": "4101",
+      "ventas_exentas": "4102",
+      "iva_debito": "2105",
+      "iva_credito": "1107",
+      "proveedores": "2101",
+      "compras": "5102",
+      "activo_fijo": "1203",
+      "iva_no_recuperable": "5209",
+      "otros_impuestos": "2114"
+    }
+  },
+  "parametros": {
+    "tasa_iva": {
+      "valor": 0.19,
+      "norma": "DL 825 de 1974, art. 14",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Confirmado en extracto del texto consolidado de BCN ('tasa de 19% sobre la base imponible') y de sii.cl. La Ley 19.888 la elevó de 18% a 19% desde el 2003-10-01.",
+      "unidad": "proporción",
+      "vigencia_desde": "2003-10-01"
+    },
+    "periodos_credito_extemporaneo": {
+      "valor": 2,
+      "norma": "DL 825 de 1974, art. 24 inc. 3°",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/dl825.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Ajustes y crédito dentro de los dos períodos tributarios siguientes, solo cuando las facturas o notas se reciban o registren con retraso. Confirmado en extractos de sii.cl (texto del DL 825 y preguntas frecuentes). Las notas de crédito recibidas rebajan el crédito aunque lleguen después: el script no les aplica este plazo.",
+      "unidad": "períodos tributarios"
+    },
+    "plazo_f29_dia_general": {
+      "valor": 12,
+      "norma": "DL 825 de 1974, art. 64 inc. 1°",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Hasta el día 12 del mes siguiente; si es sábado, domingo o feriado pasa al día hábil siguiente (preguntas frecuentes de sii.cl). No lo usa el script; se deja para la referencia.",
+      "unidad": "día del mes siguiente"
+    },
+    "plazo_f29_dia_facturador_electronico_internet": {
+      "valor": 20,
+      "norma": "DL 825 de 1974, art. 64 (ampliación para emisores de documentos tributarios electrónicos que declaran por internet; número del decreto supremo de 2006 no confirmado)",
+      "fuente_url": "https://www.sii.cl/portales/mipyme/f29/",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Hasta el día 20 para emisores de DTE (y de boleta de honorarios electrónica) que declaran y pagan por internet. Rige desde las declaraciones de septiembre de 2006.",
+      "unidad": "día del mes siguiente"
+    },
+    "plazo_f29_dia_sin_pago_o_sin_movimiento": {
+      "valor": 28,
+      "norma": "Instrucción administrativa del SII (norma no identificada)",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Hasta el día 28 para declaraciones sin pago o sin movimiento por internet.",
+      "unidad": "día del mes siguiente"
+    },
+    "postergacion_iva_meses": {
+      "valor": 2,
+      "norma": "DL 825 de 1974, art. 64 (postergación del pago íntegro del IVA devengado)",
+      "fuente_url": "https://www.sii.cl/portales/reforma_tributaria/postergacioniva.html",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Posterga el pago, no la declaración; no aplica al IVA de importaciones; exige IVA determinado mayor que cero. Requisitos según sii.cl: régimen del art. 14 letra D) de la LIR o promedio de ingresos del giro de hasta 100.000 UF en los tres últimos años, notificación por correo electrónico, sin morosidad reiterada y declaraciones presentadas en plazo. Las páginas de sii.cl consultadas son anteriores a la Ley 21.713: revisar el texto vigente del art. 64.",
+      "unidad": "meses"
+    },
+    "tipos_documento_dte": {
+      "valor": {
+        "33": {
+          "nombre": "Factura electrónica",
+          "signo": 1,
+          "clase": "factura_afecta"
+        },
+        "34": {
+          "nombre": "Factura no afecta o exenta electrónica",
+          "signo": 1,
+          "clase": "factura_exenta"
+        },
+        "43": {
+          "nombre": "Liquidación-factura electrónica",
+          "signo": 1,
+          "clase": "liquidacion_factura"
+        },
+        "46": {
+          "nombre": "Factura de compra electrónica",
+          "signo": 1,
+          "clase": "factura_compra"
+        },
+        "52": {
+          "nombre": "Guía de despacho electrónica",
+          "signo": 0,
+          "clase": "guia_despacho"
+        },
+        "56": {
+          "nombre": "Nota de débito electrónica",
+          "signo": 1,
+          "clase": "nota_debito"
+        },
+        "61": {
+          "nombre": "Nota de crédito electrónica",
+          "signo": -1,
+          "clase": "nota_credito"
+        },
+        "110": {
+          "nombre": "Factura de exportación electrónica",
+          "signo": 1,
+          "clase": "exportacion"
+        },
+        "111": {
+          "nombre": "Nota de débito de exportación electrónica",
+          "signo": 1,
+          "clase": "exportacion"
+        },
+        "112": {
+          "nombre": "Nota de crédito de exportación electrónica",
+          "signo": -1,
+          "clase": "exportacion"
+        }
+      },
+      "norma": "Formato de DTE del SII (codificación TipoDTE)",
+      "fuente_url": "https://www.sii.cl/factura_electronica/factura_mercado/formato_dte_202602.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Códigos 33, 34, 43, 46, 52, 56, 61, 110, 111 y 112 confirmados como valores TipoDTE en el formato DTE de sii.cl (versión 2.5, 2026-02), con 43 liquidación-factura, 46 factura de compra, 110 a 112 documentos de exportación. 'signo' y 'clase' son reglas de cálculo del script, no datos normativos."
+    },
+    "tipos_documento_otros": {
+      "valor": {
+        "30": {
+          "nombre": "Factura (papel)",
+          "signo": 1,
+          "clase": "factura_afecta"
+        },
+        "32": {
+          "nombre": "Factura de ventas y servicios no afectos o exentos (papel)",
+          "signo": 1,
+          "clase": "factura_exenta"
+        },
+        "35": {
+          "nombre": "Boleta (papel)",
+          "signo": 1,
+          "clase": "boleta_afecta"
+        },
+        "38": {
+          "nombre": "Boleta exenta (papel)",
+          "signo": 1,
+          "clase": "boleta_exenta"
+        },
+        "39": {
+          "nombre": "Boleta electrónica",
+          "signo": 1,
+          "clase": "boleta_afecta"
+        },
+        "40": {
+          "nombre": "Liquidación-factura (papel)",
+          "signo": 1,
+          "clase": "liquidacion_factura"
+        },
+        "41": {
+          "nombre": "Boleta exenta electrónica",
+          "signo": 1,
+          "clase": "boleta_exenta"
+        },
+        "45": {
+          "nombre": "Factura de compra (papel)",
+          "signo": 1,
+          "clase": "factura_compra"
+        },
+        "48": {
+          "nombre": "Comprobante de pago electrónico (voucher)",
+          "signo": 1,
+          "clase": "comprobante_pago_electronico"
+        },
+        "55": {
+          "nombre": "Nota de débito (papel)",
+          "signo": 1,
+          "clase": "nota_debito"
+        },
+        "60": {
+          "nombre": "Nota de crédito (papel)",
+          "signo": -1,
+          "clase": "nota_credito"
+        },
+        "914": {
+          "nombre": "Declaración de ingreso (DIN)",
+          "signo": 1,
+          "clase": "importacion"
+        }
+      },
+      "norma": "Tabla de tipos de documento del Registro de Compras y Ventas (SII)",
+      "fuente_url": "https://www.sii.cl/factura_electronica/formato_dte.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Códigos no confirmados en su conjunto. En formatos de sii.cl se vieron 39 (boleta electrónica), 41 (boleta exenta electrónica), 35 y 38 (boletas) y 45 (factura de compra); 30, 32, 40, 48, 55, 60 y 914 son recordados y coinciden con el skill informes-financieros-sii. El script advierte cada vez que aparece uno de estos tipos."
+    },
+    "tipos_compra_rcv": {
+      "valor": {
+        "1": {
+          "clave": "giro",
+          "nombre": "Compras del giro"
+        },
+        "2": {
+          "clave": "supermercados",
+          "nombre": "Compras en supermercados o comercios similares"
+        },
+        "3": {
+          "clave": "bienes_raices",
+          "nombre": "Adquisición de bienes raíces"
+        },
+        "4": {
+          "clave": "activo_fijo",
+          "nombre": "Compra de activo fijo"
+        },
+        "5": {
+          "clave": "uso_comun",
+          "nombre": "Compras con IVA uso común"
+        },
+        "6": {
+          "clave": "sin_derecho",
+          "nombre": "Compras sin derecho a crédito (IVA no recuperable)"
+        },
+        "7": {
+          "clave": "no_incluir",
+          "nombre": "Compras que no corresponde incluir"
+        }
+      },
+      "norma": "Caracterización de compras del Registro de Compras (SII)",
+      "fuente_url": "https://www.sii.cl/ayudas/ayudas_por_servicios/FormatoyValidacionesCaracterizacionII.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Códigos 1 a 7 confirmados en instrucciones de carga masiva de caracterización de sii.cl. En el CSV descargado la columna 'Tipo Compra' suele venir como texto; el script reconoce texto o código."
+    },
+    "codigos_iva_no_recuperable": {
+      "valor": {
+        "1": "Compras destinadas a generar operaciones no gravadas o exentas",
+        "2": "Facturas de proveedores registradas fuera de plazo",
+        "3": "Gastos rechazados",
+        "4": "Entregas gratuitas (premios, bonificaciones, etc.) recibidas",
+        "9": "Otros"
+      },
+      "norma": "Formato del Registro de Compras (SII)",
+      "fuente_url": "https://www.sii.cl/factura_electronica/factura_mercado/formato_iecv.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Códigos 1, 2, 3, 4 y 9 confirmados en extractos de formatos de compras de sii.cl. Uso solo informativo (glosa)."
+    },
+    "f29_facturas_emitidas": {
+      "valor": {
+        "cantidad": 503,
+        "monto": 502,
+        "concepto": "Facturas emitidas (cantidad / impuesto recargado)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_ventas_exentas": {
+      "valor": {
+        "cantidad": 586,
+        "monto": 142,
+        "concepto": "Ventas y/o servicios exentos o no gravados del giro (cantidad / monto neto)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "586: cantidad de documentos; 142: monto neto."
+    },
+    "f29_boletas": {
+      "valor": {
+        "cantidad": 110,
+        "monto": 111,
+        "concepto": "Boletas (cantidad / débito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "110: cantidad de boletas; 111: débito fiscal incluido en ellas. Una guía de sii.cl de 2026 indica que en 111 van todas las boletas electrónicas."
+    },
+    "f29_comprobantes_pago_electronico": {
+      "valor": {
+        "cantidad": 758,
+        "monto": 759,
+        "concepto": "Comprobantes o recibos de pago por medios electrónicos (cantidad / débito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_notas_debito_emitidas": {
+      "valor": {
+        "cantidad": 512,
+        "monto": 513,
+        "concepto": "Notas de débito emitidas (cantidad / débito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_notas_credito_emitidas": {
+      "valor": {
+        "cantidad": 509,
+        "monto": 510,
+        "concepto": "Notas de crédito emitidas por facturas (cantidad / impuesto; se informa en positivo y resta)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Las notas de crédito por vales o boletas tienen otros códigos (708 / 709), que el script no usa."
+    },
+    "f29_total_debitos": {
+      "valor": {
+        "cantidad": null,
+        "monto": 538,
+        "concepto": "Total débitos"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Junto con 537, es de los pocos códigos del F29 que admiten valor negativo."
+    },
+    "f29_facturas_recibidas_giro": {
+      "valor": {
+        "cantidad": 519,
+        "monto": 520,
+        "concepto": "Facturas recibidas del giro y facturas de compra emitidas (cantidad / crédito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Incluye las facturas de compra emitidas como agente retenedor; excluye activo fijo (524/525) y supermercados (761/762)."
+    },
+    "f29_facturas_activo_fijo": {
+      "valor": {
+        "cantidad": 524,
+        "monto": 525,
+        "concepto": "Facturas de activo fijo (cantidad / crédito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Confirmado en extracto de preguntas frecuentes de sii.cl (impuestos mensuales)."
+    },
+    "f29_notas_credito_recibidas": {
+      "valor": {
+        "cantidad": 527,
+        "monto": 528,
+        "concepto": "Notas de crédito recibidas, y emitidas asociadas a facturas de compra (cantidad / crédito; se informa en positivo y resta)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_notas_debito_recibidas": {
+      "valor": {
+        "cantidad": 531,
+        "monto": 532,
+        "concepto": "Notas de débito recibidas (cantidad / crédito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_internas_exentas_recibidas": {
+      "valor": {
+        "cantidad": 584,
+        "monto": 562,
+        "concepto": "Compras internas exentas o no gravadas: facturas exentas recibidas (cantidad / monto)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Confirmado en preguntas frecuentes de sii.cl (impuestos mensuales)."
+    },
+    "f29_importaciones_giro": {
+      "valor": {
+        "cantidad": 534,
+        "monto": 535,
+        "concepto": "Declaraciones de ingreso (DIN) por importaciones del giro con derecho a crédito (cantidad / crédito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0702.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_importaciones_activo_fijo": {
+      "valor": {
+        "cantidad": 536,
+        "monto": 553,
+        "concepto": "Declaraciones de ingreso (DIN) por importaciones de activo fijo (cantidad / crédito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0702.htm",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_remanente_anterior": {
+      "valor": {
+        "cantidad": null,
+        "monto": 504,
+        "concepto": "Remanente de crédito fiscal del mes anterior"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "En pesos, reajustado conforme al art. 27 del DL 825 (así lo dice la instrucción del código 504)."
+    },
+    "f29_total_creditos": {
+      "valor": {
+        "cantidad": null,
+        "monto": 537,
+        "concepto": "Total créditos"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_iva_determinado": {
+      "valor": {
+        "cantidad": null,
+        "monto": 89,
+        "concepto": "IVA determinado (total débitos mayor que total créditos)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_remanente_siguiente": {
+      "valor": {
+        "cantidad": null,
+        "monto": 77,
+        "concepto": "Remanente de crédito fiscal para el período siguiente (total créditos mayor que total débitos)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_exportaciones": {
+      "valor": {
+        "cantidad": 585,
+        "monto": 20,
+        "concepto": "Exportaciones (cantidad de documentos / monto neto)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "f29_liquidaciones_factura": {
+      "valor": {
+        "cantidad": 817,
+        "monto": 818,
+        "concepto": "Liquidaciones-factura emitidas (cantidad / IVA débito fiscal de operaciones por cuenta de terceros)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso38.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Res. Ex. SII N° 38 de 2026-03-09 (extracto en el Diario Oficial de 2026-03-21): nueva línea 18 del recuadro de débitos, desde el período julio 2026. Según la guía de sii.cl el mandatario declara todos sus documentos en 502, 111 y 759 y la rebaja se hace en 818. Visto solo en extractos: el script no suma ni resta estas liquidaciones; las deja para tratamiento manual.",
+      "vigencia_desde": "2026-07-01"
+    },
+    "f29_facturas_compra_recibidas_retencion": {
+      "valor": {
+        "cantidad": 515,
+        "monto": 587,
+        "concepto": "Facturas de compra recibidas con retención total (cantidad / monto neto)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Contribuyente retenido: 587 es monto NETO, no débito. Descripción vista en instrucciones de sii.cl."
+    },
+    "f29_facturas_supermercados": {
+      "valor": {
+        "cantidad": 761,
+        "monto": 762,
+        "concepto": "Facturas recibidas de supermercados y comercios similares (cantidad / crédito fiscal)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Ese crédito no se registra en ningún otro código de crédito del formulario."
+    },
+    "f29_facturas_bienes_raices": {
+      "valor": {
+        "cantidad": 765,
+        "monto": 766,
+        "concepto": "Facturas recibidas por adquisición o construcción de bienes raíces"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Las instrucciones de sii.cl describen 765 / 766 para facturas recibidas antes del 2016-01-01 por inmuebles vendidos en el período; no se confirmó en qué línea va hoy una compra caracterizada como 'bienes raíces'."
+    },
+    "f29_sin_derecho_credito": {
+      "valor": {
+        "cantidad": 564,
+        "monto": 521,
+        "concepto": "Compras internas afectas sin derecho a crédito fiscal (cantidad de documentos / monto neto)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "521 es la suma de montos NETOS de los documentos menos las notas de crédito, no el IVA. Descripción vista en anexos de instrucciones de sii.cl anteriores a 2024: contrastar con el formulario vigente."
+    },
+    "f29_iva_retenido_terceros": {
+      "valor": {
+        "cantidad": null,
+        "monto": 39,
+        "concepto": "IVA total retenido a terceros por cambio de sujeto con retención total"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Confirmado en extracto de las instrucciones de sii.cl de 2024 (línea 118 de esa versión)."
+    },
+    "f29_facturas_compra_recibidas_retencion_parcial": {
+      "valor": {
+        "cantidad": null,
+        "monto": null,
+        "concepto": "Facturas de compra recibidas con retención parcial (débito por el IVA no retenido)"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/servicios_online/instrucciones_f29_20241112.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Código no confirmado en fuente oficial."
+    },
+    "f29_iva_retenido_parcial_terceros": {
+      "valor": {
+        "cantidad": null,
+        "monto": null,
+        "concepto": "IVA parcial retenido a terceros por cambio de sujeto"
+      },
+      "norma": "Formulario 29, instrucciones del SII",
+      "fuente_url": "https://www.sii.cl/documentos/resoluciones/2000b/reso3311.htm",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Resoluciones del SII del año 2000 indican código 42; no confirmado en el formulario vigente."
+    }
+  }
+}

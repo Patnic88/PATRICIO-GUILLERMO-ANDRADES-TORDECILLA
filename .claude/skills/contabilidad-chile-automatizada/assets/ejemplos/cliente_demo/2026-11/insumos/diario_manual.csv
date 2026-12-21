@@ -1,0 +1,11 @@
+fecha;comprobante;cuenta;glosa;debe;haber;rut;documento
+05/11/2026;1;1102;Cobro factura 101 Cliente Ficticio Uno SpA;3.570.000;;77888888-2;70001
+05/11/2026;1;1103;Cobro factura 101 Cliente Ficticio Uno SpA;;3.570.000;77888888-2;FA 101
+06/11/2026;2;2101;Pago factura 5001 Distribuidora Ejemplo Norte SpA;714.000;;76111111-6;FA 5001
+06/11/2026;2;1102;Pago factura 5001 Distribuidora Ejemplo Norte SpA;;714.000;76111111-6;70002
+09/11/2026;3;2101;Pago arriendo factura exenta 44 Arriendos Simulados S.A.;300.000;;96555555-2;FE 44
+09/11/2026;3;1102;Pago arriendo factura exenta 44 Arriendos Simulados S.A.;;300.000;96555555-2;70003
+30/11/2026;4;2103;Pago remuneraciones noviembre 2026;1.619.880;;;
+30/11/2026;4;1102;Pago remuneraciones noviembre 2026;;1.619.880;;70004
+30/11/2026;5;2102;Pago honorarios boleta 301 con cheque 1005;339.000;;22222222-2;BH 301
+30/11/2026;5;1102;Pago honorarios boleta 301 con cheque 1005;;339.000;22222222-2;1005

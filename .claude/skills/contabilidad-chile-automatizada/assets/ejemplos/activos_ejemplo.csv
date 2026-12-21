@@ -1,0 +1,7 @@
+﻿Código;Descripción;Cuenta;Fecha adquisición;Valor adquisición;Vida útil años;Vida útil meses;Valor residual;Método;Condición;Vida útil acelerada años;Fecha baja
+AF-001;Camioneta de reparto;1204;15/03/2024;18.000.000;7;;1;lineal;nuevo;;
+AF-002;Notebook administración;1206;02/01/2026;1.200.000;;36;0;lineal;nuevo;;
+AF-003;Máquina envasadora;1203;10/06/2025;9.000.000;15;;1;acelerada;nuevo;5;
+AF-004;Escritorios y sillas;1205;20/08/2019;600.000;7;;1;lineal;nuevo;;
+AF-005;Impresora multifuncional;1206;05/05/2023;480.000;6;;0;lineal;usado;;14/09/2026
+AF-006;Terreno bodega;1201;01/07/2020;25.000.000;;;0;no deprecia;;;

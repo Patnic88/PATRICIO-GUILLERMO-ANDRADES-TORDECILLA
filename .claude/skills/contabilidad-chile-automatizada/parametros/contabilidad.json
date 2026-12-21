@@ -1,0 +1,103 @@
+{
+  "area": "contabilidad",
+  "actualizado_el": "2026-12-20",
+  "descripcion": "Parámetros de scripts/libros_contables.py. 'parametros' contiene los datos normativos (con respaldo y estado); 'configuracion' contiene criterios de presentación propios del skill, sin fuente legal, que el usuario puede ajustar por cliente con --parametros-dir.",
+  "parametros": {
+    "dia_cierre_ejercicio": {
+      "valor": 31,
+      "unidad": "día del mes",
+      "norma": "Código Tributario (DL 830 de 1974), art. 16: los balances deberán practicarse al 31 de diciembre de cada año",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "El mismo artículo admite que el Director Regional autorice en casos particulares el balance al 30 de junio, y exceptúa de los doce meses el primer ejercicio, el término de giro y el cambio de fecha autorizado. En esos casos use --fecha-cierre / --desde / --hasta. Revisión 2026-12-20: regla confirmada en el texto del Código Tributario y en jurisprudencia administrativa publicados en sii.cl (https://www.sii.cl/normativa_legislacion/codigo_tributario.pdf); LeyChile idNorma 6374 corresponde al DL 830."
+    },
+    "mes_cierre_ejercicio": {
+      "valor": 12,
+      "unidad": "mes",
+      "norma": "Código Tributario (DL 830 de 1974), art. 16",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "verificado_el": "2026-12-20",
+      "estado": "verificado",
+      "nota": "Ver dia_cierre_ejercicio."
+    },
+    "plazo_revision_ordinario_anios": {
+      "valor": 3,
+      "unidad": "años",
+      "norma": "Código Tributario, art. 200 inc. 1° (plazo de revisión del SII; determina la conservación de libros y respaldos según art. 17 inc. 2°)",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Informativo: ningún cálculo del script lo usa. La regla general de tres años aparece en jurisprudencia publicada en sii.cl, pero no se leyó el texto vigente del art. 200 en LeyChile ni se pudo establecer si la Ley 21.713 de 2024 lo modificó."
+    },
+    "plazo_revision_extraordinario_anios": {
+      "valor": 6,
+      "unidad": "años",
+      "norma": "Código Tributario, art. 200 inc. 2° (impuestos sujetos a declaración, cuando no se presentó o la presentada fuere maliciosamente falsa)",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Informativo: ningún cálculo del script lo usa. Falta leer el texto vigente del art. 200 en LeyChile y establecer si la Ley 21.713 de 2024 agregó otras hipótesis o plazos."
+    }
+  },
+  "configuracion": {
+    "nota": "Criterios de presentación del skill (no son datos legales). Se aplican por prefijo del código de cuenta; gana el prefijo más largo.",
+    "cuenta_resultado_ejercicio": "3106",
+    "cuenta_utilidades_acumuladas": "3103",
+    "cuenta_perdidas_acumuladas": "3104",
+    "clasificacion_balance": [
+      {
+        "prefijo": "11",
+        "seccion": "activo_corriente"
+      },
+      {
+        "prefijo": "12",
+        "seccion": "activo_no_corriente"
+      },
+      {
+        "prefijo": "13",
+        "seccion": "activo_no_corriente"
+      },
+      {
+        "prefijo": "21",
+        "seccion": "pasivo_corriente"
+      },
+      {
+        "prefijo": "22",
+        "seccion": "pasivo_no_corriente"
+      },
+      {
+        "prefijo": "3",
+        "seccion": "patrimonio"
+      }
+    ],
+    "clasificacion_resultados": [
+      {
+        "prefijo": "41",
+        "seccion": "ingresos_explotacion"
+      },
+      {
+        "prefijo": "42",
+        "seccion": "otros_ingresos"
+      },
+      {
+        "prefijo": "51",
+        "seccion": "costos_explotacion"
+      },
+      {
+        "prefijo": "52",
+        "seccion": "gastos_administracion_ventas"
+      },
+      {
+        "prefijo": "53",
+        "seccion": "otros_egresos"
+      },
+      {
+        "prefijo": "54",
+        "seccion": "impuesto_renta"
+      }
+    ],
+    "umbral_variacion_pct": 10,
+    "umbral_variacion_monto": 0
+  }
+}

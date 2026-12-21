@@ -674,3 +674,25 @@ cd agente-whatsapp && npm install && npm test && npm run demo
 - Instrucciones del agente: [`agente-whatsapp/instrucciones/agente.md`](agente-whatsapp/instrucciones/agente.md)
 - Demostración revisable: [`agente-whatsapp/docs/demostracion.md`](agente-whatsapp/docs/demostracion.md)
 - Costos y fuentes: [`agente-whatsapp/docs/costos.md`](agente-whatsapp/docs/costos.md)
+
+## Skill: Contabilidad Chile automatizada
+
+Carpeta [`.claude/skills/contabilidad-chile-automatizada/`](.claude/skills/contabilidad-chile-automatizada/SKILL.md).
+Automatiza con scripts de Python (solo biblioteca estándar, sin instalar paquetes) el
+cierre mensual, la centralización del RCV y el borrador de F29, remuneraciones,
+honorarios, libros y balance de 8 columnas, conciliación bancaria, activo fijo, el libro
+de caja del régimen transparente y el calendario de vencimientos de la cartera.
+
+- **En Claude Code en la nube (este repositorio):** queda disponible solo, por estar en
+  `.claude/skills/`.
+- **En un computador con Claude Code**, para todos los proyectos:
+  - Windows: `powershell -ExecutionPolicy Bypass -File scripts\instalar-skill-contabilidad-chile.ps1`
+  - macOS o Linux: `bash scripts/instalar-skill-contabilidad-chile.sh`
+- **En claude.ai o la app de escritorio:** `bash scripts/empaquetar-skill-contabilidad-chile.sh`
+  genera `dist/contabilidad-chile-automatizada.zip`; se sube en Configuración →
+  Capacidades → Skills.
+
+Pruebas: `cd .claude/skills/contabilidad-chile-automatizada && python3 -m unittest discover -s tests -q`.
+Requiere Python 3.9 o superior. Los datos normativos viven en `parametros/*.json` con
+su fuente y estado de verificación; hay que revisarlos cada año.
+

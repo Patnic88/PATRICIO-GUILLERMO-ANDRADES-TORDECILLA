@@ -1,0 +1,37 @@
+fecha;comprobante;cuenta;nombre_cuenta;glosa;debe;haber;rut;documento
+02-01-2026;1;1102;Banco;Apertura ejercicio 2026;5.000.000;;;
+02-01-2026;1;1106;Existencias;Apertura ejercicio 2026;2.000.000;;;
+02-01-2026;1;1205;Muebles y útiles;Apertura ejercicio 2026;1.200.000;;;
+02-01-2026;1;3101;Capital;Apertura ejercicio 2026;;8.200.000;;
+15-01-2026;2;1106;Existencias;Compra mercaderías Proveedora Ficticia Ltda.;1.000.000;;76123456-0;FA 501
+15-01-2026;2;1107;IVA crédito fiscal;Compra mercaderías Proveedora Ficticia Ltda.;190.000;;76123456-0;FA 501
+15-01-2026;2;2101;Proveedores;Compra mercaderías Proveedora Ficticia Ltda.;;1.190.000;76123456-0;FA 501
+20-01-2026;3;1103;Clientes;Venta Cliente Imaginario SpA;4.760.000;;77654321-7;FA 101
+20-01-2026;3;4101;Ventas afectas;Venta Cliente Imaginario SpA;;4.000.000;77654321-7;FA 101
+20-01-2026;3;2105;IVA débito fiscal;Venta Cliente Imaginario SpA;;760.000;77654321-7;FA 101
+20-01-2026;4;5101;Costo de ventas;Costo de la venta FA 101;1.200.000;;;
+20-01-2026;4;1106;Existencias;Costo de la venta FA 101;;1.200.000;;
+25-01-2026;5;4101;Ventas afectas;Nota de crédito por rebaja de precio FA 101;100.000;;77654321-7;NC 11
+25-01-2026;5;2105;IVA débito fiscal;Nota de crédito por rebaja de precio FA 101;19.000;;77654321-7;NC 11
+25-01-2026;5;1103;Clientes;Nota de crédito por rebaja de precio FA 101;;119.000;77654321-7;NC 11
+31-01-2026;6;5201;Remuneraciones;Centralización remuneraciones enero;600.000;;;
+31-01-2026;6;5202;Leyes sociales (aporte empleador);Centralización remuneraciones enero;30.000;;;
+31-01-2026;6;2104;Cotizaciones previsionales por pagar;Centralización remuneraciones enero;;150.000;;
+31-01-2026;6;2103;Remuneraciones por pagar;Centralización remuneraciones enero;;480.000;;
+05-02-2026;7;2101;Proveedores;Pago FA 501;1.190.000;;76123456-0;FA 501
+05-02-2026;7;1102;Banco;Pago FA 501;;1.190.000;76123456-0;FA 501
+10-02-2026;8;1102;Banco;Cobro FA 101 neta de NC 11;4.641.000;;77654321-7;FA 101
+10-02-2026;8;1103;Clientes;Cobro FA 101 neta de NC 11;;4.641.000;77654321-7;FA 101
+12-02-2026;9;2105;IVA débito fiscal;Pago IVA enero;741.000;;;
+12-02-2026;9;1107;IVA crédito fiscal;Pago IVA enero;;190.000;;
+12-02-2026;9;1102;Banco;Pago IVA enero;;551.000;;
+13-02-2026;10;2103;Remuneraciones por pagar;Pago remuneraciones y cotizaciones enero;480.000;;;
+13-02-2026;10;2104;Cotizaciones previsionales por pagar;Pago remuneraciones y cotizaciones enero;150.000;;;
+13-02-2026;10;1102;Banco;Pago remuneraciones y cotizaciones enero;;630.000;;
+31-03-2026;11;5204;Arriendos;Arriendo local;300.000;;;
+31-03-2026;11;1102;Banco;Arriendo local;;300.000;;
+20-12-2026;12;1106;Existencias;Compra mercaderías a crédito;500.000;;76123456-0;FA 688
+20-12-2026;12;1107;IVA crédito fiscal;Compra mercaderías a crédito;95.000;;76123456-0;FA 688
+20-12-2026;12;2101;Proveedores;Compra mercaderías a crédito;;595.000;76123456-0;FA 688
+31-12-2026;13;5207;Depreciación del ejercicio;Depreciación muebles y útiles;120.000;;;
+31-12-2026;13;1290;Depreciación acumulada;Depreciación muebles y útiles;;120.000;;

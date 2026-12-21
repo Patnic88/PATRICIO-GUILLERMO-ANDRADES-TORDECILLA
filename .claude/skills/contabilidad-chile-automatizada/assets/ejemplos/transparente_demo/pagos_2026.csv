@@ -1,0 +1,7 @@
+fecha;registro;tipo_doc;folio;rut;monto;medio;glosa
+15/11/2026;venta;33;101;;3570000;transferencia;
+25/11/2026;venta;33;102;;1190000;transferencia;Abono factura 102
+25/11/2026;venta;33;102;;119000;compensacion;Aplica NC 20
+25/11/2026;venta;61;20;;119000;compensacion;Aplica NC 20
+10/11/2026;compra;33;5001;76111111-6;714000;transferencia;
+05/11/2026;compra;34;44;96555555-2;300000;transferencia;
