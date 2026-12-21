@@ -1,0 +1,44 @@
+{
+  "area": "honorarios",
+  "actualizado_el": "2026-12-21",
+  "parametros": {
+    "tasas_retencion": {
+      "valor": {
+        "hasta_2019": 0.1,
+        "2020": 0.1075,
+        "2021": 0.115,
+        "2022": 0.1225,
+        "2023": 0.13,
+        "2024": 0.1375,
+        "2025": 0.145,
+        "2026": 0.1525,
+        "2027": 0.16,
+        "2028": 0.17
+      },
+      "unidad": "proporción del honorario bruto",
+      "norma": "Ley 21.133 (gradualidad de la retención); Ley sobre Impuesto a la Renta, art. 74 N°2",
+      "fuente_url": "https://www.sii.cl/noticias/2025/261225noti01smn.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII (noticia de 26-12-2025: de 14,5% a 15,25% desde el 1 de enero de 2026; 16% en 2027; 17% en 2028) y Subsecretaría de Previsión Social (previsionsocial.gob.cl/ley-honorarios: 10% base, +0,75 puntos por año desde 2020 y +1 punto el último año hasta 17% en 2028). Rige la tasa del año calendario de la fecha de la boleta; desde 2028 en adelante se aplica la de 2028. El pago provisional de quien emite sin retención de terceros usa la misma tasa (ejemplos del SII). La cita del art. 74 N°2 LIR queda [VERIFICAR en LeyChile]."
+    },
+    "codigo_f29_retencion_honorarios": {
+      "valor": 151,
+      "unidad": "código",
+      "norma": "Formulario 29 SII",
+      "fuente_url": "https://www.sii.cl/destacados/renta/2026/intermediarios/_app/immutable/assets/Observacion_R177.CHBOQc9j.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Documentos del SII (ayuda de la observación R177 de Renta 2026 y preguntas frecuentes) asocian el código 151 del F29 a la retención sobre rentas del art. 42 N°2 LIR, que se cruza con la DJ 1879. Confirmar el número de línea en las instrucciones vigentes del F29."
+    },
+    "codigo_f29_ppm_segunda_categoria": {
+      "valor": 152,
+      "unidad": "código",
+      "norma": "Formulario 29 SII; Ley sobre Impuesto a la Renta, art. 84 letra b)",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2773.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Pregunta frecuente del SII: el PPM de segunda categoría que paga el propio contribuyente se declara en el código 152 del F29 (si se registró por error en el 151 se rectifica); se cruza con el código 1906 del F22. La tasa es la misma de la retención del año (sii.cl/destacados/boletas_honorarios/ejemplos_bh.html). La cita del art. 84 letra b) LIR queda [VERIFICAR en LeyChile]. El script solo estima el monto; no declara."
+    }
+  }
+}

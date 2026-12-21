@@ -1,0 +1,699 @@
+{
+  "area": "calendario",
+  "actualizado_el": "2026-12-21",
+  "descripcion": "Reglas del calendario de obligaciones. Los días y fechas viven en 'parametros'; 'obligaciones' los referencia. Para cargar un año nuevo: agregar el parámetro de fecha (p. ej. dj_1887_at2028) y enlazarlo en 'fechas_por_anio' de la obligación. 'ventana_busqueda' no es un plazo: solo indica entre qué fechas (MM-DD) suele vencer, para avisar que falta cargar la fecha.",
+  "corrimiento": {
+    "norma": "Código Tributario (DL 830 de 1974), art. 36 inciso 3°: el plazo de declaración y pago que vence en feriado, sábado o 31 de diciembre se prorroga al primer día hábil siguiente. Para cotizaciones con plazo general (día 10), la Superintendencia de Pensiones informa prórroga al día hábil siguiente si vence en sábado, domingo o festivo.",
+    "fuente_url": "https://www.sii.cl/normativa_legislacion/dl830.pdf",
+    "verificado_el": "2026-12-21",
+    "estado": "verificado",
+    "inhabiles_mm_dd_por_organismo": {
+      "SII": [
+        "12-31"
+      ]
+    },
+    "nota": "Texto del art. 36 leído en extracto del buscador (sii.cl) y repetido por el SII en la pregunta frecuente 001_130_1060. 'inhabiles_mm_dd_por_organismo' declara días fijos (MM-DD) que se tratan como inhábiles solo para las obligaciones de ese organismo con corrimiento 'habil_siguiente'. La regla del art. 36 es para declaraciones con pago: no se aplica a las declaraciones juradas."
+  },
+  "regimenes": {
+    "14A": [
+      "14a",
+      "14_a",
+      "general",
+      "semi_integrado",
+      "regimen_general"
+    ],
+    "14D3": [
+      "14d3",
+      "14_d_3",
+      "14_d_n_3",
+      "14d_n3",
+      "propyme_general",
+      "pro_pyme_general",
+      "propyme"
+    ],
+    "14D8": [
+      "14d8",
+      "14_d_8",
+      "14_d_n_8",
+      "14d_n8",
+      "propyme_transparente",
+      "pro_pyme_transparente",
+      "transparente"
+    ],
+    "PRESUNTA": [
+      "presunta",
+      "renta_presunta",
+      "34"
+    ],
+    "SEGUNDA": [
+      "segunda",
+      "segunda_categoria",
+      "2da_categoria",
+      "honorarios",
+      "42_n_2"
+    ],
+    "OTRO": [
+      "otro",
+      "sin_regimen",
+      "no_aplica"
+    ]
+  },
+  "parametros": {
+    "f29_dia_general": {
+      "valor": 12,
+      "unidad": "día del mes siguiente al período",
+      "norma": "DL 825 de 1974, art. 64 (plazo general de declaración y pago mensual) [VERIFICAR: artículo exacto en LeyChile]",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "El SII informa plazo hasta el día 12 del mes siguiente al período (pregunta frecuente 001_130_1060). El calendario tributario del SII distingue además el pago con mandato (PEC), que puede vencer antes: confirmar en misiir.sii.cl si el cliente paga con PEC. La cita del artículo no se abrió en LeyChile."
+    },
+    "f29_dia_facturador_internet": {
+      "valor": 20,
+      "unidad": "día del mes siguiente al período",
+      "norma": "Decreto del Ministerio de Hacienda que amplía el plazo a facturadores electrónicos que declaran y pagan por internet [VERIFICAR: número y fecha del decreto]",
+      "fuente_url": "https://www.sii.cl/portales/mipyme/f29/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Requisitos según el SII: primera categoría que opere como facturador electrónico (o segunda categoría con boleta de honorarios electrónica) y que declare y pague el F29 por internet. El beneficio figura como anotación en la cartola tributaria del contribuyente. No se confirmó el número del decreto que lo establece."
+    },
+    "cotizaciones_dia_declaracion": {
+      "valor": 10,
+      "unidad": "día del mes siguiente al de las remuneraciones",
+      "norma": "DL 3.500 de 1980, art. 19 inciso 1° [VERIFICAR: texto vigente en LeyChile]",
+      "fuente_url": "https://www.spensiones.cl/portal/institucional/594/w3-article-2728.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Superintendencia de Pensiones: dentro de los 10 primeros días del mes siguiente a aquel en que se devengaron las remuneraciones; si vence en sábado, domingo o festivo se prorroga al primer día hábil siguiente."
+    },
+    "cotizaciones_dia_pago_electronico": {
+      "valor": 13,
+      "unidad": "día del mes siguiente al de las remuneraciones",
+      "norma": "DL 3.500 de 1980, art. 19 [VERIFICAR: inciso exacto]",
+      "fuente_url": "https://www.spensiones.cl/portal/institucional/594/w3-article-2728.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Superintendencia de Pensiones: con pago por medio electrónico el plazo llega hasta el día 13, aun cuando sea sábado, domingo o festivo (por eso la regla no tiene corrimiento). Existe hora de corte ese día: confirmarla en Previred."
+    },
+    "lre_dia": {
+      "valor": 15,
+      "unidad": "día del mes siguiente al pago de remuneraciones",
+      "norma": "Código del Trabajo, art. 62 (libro auxiliar de remuneraciones, empleadores con cinco o más trabajadores); Guía del Libro de Remuneraciones Electrónico de la Dirección del Trabajo [VERIFICAR: dictamen que fija el plazo y si el LRE obliga a empleadores con menos de cinco trabajadores]",
+      "fuente_url": "https://www.dt.gob.cl/portal/1626/articles-119843_recurso_3.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Guía LRE de la DT: la información se envía antes de la medianoche del día 15 del mes calendario siguiente a aquel en que se verificó el pago efectivo de la remuneración. No se confirmó prórroga por día inhábil: la regla se dejó SIN corrimiento (criterio conservador)."
+    },
+    "f22_at2027": {
+      "valor": "2027-04-30",
+      "unidad": "fecha",
+      "norma": "DL 824 de 1974 (LIR), art. 69 (declaración anual en abril) [VERIFICAR: calendario de la Operación Renta 2027 cuando el SII lo publique]",
+      "fuente_url": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "La Guía Práctica Renta 2026 del SII indica plazo general 30 de abril. Para 2027 el SII aún no publica el calendario de la Operación Renta (fechas de inicio, de declaración con pago y de devoluciones)."
+    },
+    "dj_1887_at2027": {
+      "valor": "2027-03-29",
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Degradado en la revisión del 2026-12-21: la existencia de la Res. Ex. SII N° 135 de 02-10-2026 se confirmó en sii.cl, pero los extractos oficiales obtenidos solo muestran las filas del 1 de febrero al 22 de marzo del cuadro; el 29-03-2027 para este formulario consta únicamente en fuentes secundarias coincidentes. Confirmar contra el PDF antes de comprometer la fecha con el cliente."
+    },
+    "dj_1879_at2027": {
+      "valor": "2027-03-29",
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Degradado en la revisión del 2026-12-21: la existencia de la Res. Ex. SII N° 135 de 02-10-2026 se confirmó en sii.cl, pero los extractos oficiales obtenidos solo muestran las filas del 1 de febrero al 22 de marzo del cuadro; el 29-03-2027 para este formulario consta únicamente en fuentes secundarias coincidentes. Confirmar contra el PDF antes de comprometer la fecha con el cliente."
+    },
+    "dj_1943_at2027": {
+      "valor": "2027-03-29",
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fecha no confirmada en fuente oficial (los extractos oficiales de la Res. Ex. SII N° 135 de 2026 no muestran esta fila). Confirmar contra el PDF."
+    },
+    "dj_1947_pn_at2027": {
+      "valor": "2027-03-29",
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fecha no confirmada en fuente oficial (los extractos oficiales de la Res. Ex. SII N° 135 de 2026 no muestran esta fila). Confirmar contra el PDF. Aplica a sociedades cuyos propietarios son personas naturales; para el AT 2025 el SII indicaba que el empresario individual la presenta junto con el F22 [VERIFICAR para el AT 2027]."
+    },
+    "dj_1947_otros_at2027": {
+      "valor": null,
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "No se obtuvo la fecha para empresas con propietarios que no son personas naturales."
+    },
+    "dj_1948_pn_at2027": {
+      "valor": "2027-03-29",
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fecha no confirmada en fuente oficial (los extractos oficiales de la Res. Ex. SII N° 135 de 2026 no muestran esta fila). Confirmar contra el PDF."
+    },
+    "dj_1948_otros_at2027": {
+      "valor": null,
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "No confirmada. Los extractos oficiales de la Res. Ex. SII N° 135 de 2026 solo muestran 16-03-2027 para la DJ 1948 de sociedades anónimas abiertas (caso no modelado en este calendario). Para el AT 2025 la fecha con socios personas jurídicas fue anterior a la de socios personas naturales: no asumir 29-03."
+    },
+    "dj_1847_at2027": {
+      "valor": null,
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fecha no obtenida. En el AT 2025 el SII la fijó a fines de junio; no usar por analogía."
+    },
+    "dj_1926_at2027": {
+      "valor": null,
+      "unidad": "fecha",
+      "norma": "Resolución Exenta SII N° 135, de 02-10-2026 (fechas de vencimiento de DJ, año tributario 2027)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fecha no obtenida. En el AT 2025 el SII la fijó a fines de junio; no usar por analogía. La Res. Ex. SII N° 116 de 2026 reemplazó formato e instrucciones de este formulario desde el AT 2027."
+    }
+  },
+  "obligaciones": [
+    {
+      "id": "f29_dia12",
+      "nombre": "F29 (IVA, PPM y retenciones): declaración y pago",
+      "organismo": "SII",
+      "norma": "DL 825 de 1974 y DL 824 de 1974 (PPM y retenciones); plazo general día 12",
+      "periodicidad": "mensual",
+      "parametro_dia": "f29_dia_general",
+      "corrimiento": "habil_siguiente",
+      "condicion": {
+        "todas": [
+          {
+            "campo": "facturador_electronico",
+            "en": [
+              "no"
+            ]
+          }
+        ],
+        "alguna": [
+          {
+            "campo": "declara_iva",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "declara_f29",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "tiene_trabajadores",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "paga_honorarios",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "regimen",
+            "en": [
+              "14A",
+              "14D3",
+              "14D8"
+            ]
+          }
+        ]
+      },
+      "estado": "verificado",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm",
+      "nota": "Vence en el mes siguiente al período tributario."
+    },
+    {
+      "id": "f29_dia20",
+      "nombre": "F29 (IVA, PPM y retenciones): declaración y pago por internet, facturador electrónico",
+      "organismo": "SII",
+      "norma": "Plazo ampliado al día 20 para facturadores electrónicos que declaran y pagan por internet",
+      "periodicidad": "mensual",
+      "parametro_dia": "f29_dia_facturador_internet",
+      "corrimiento": "habil_siguiente",
+      "condicion": {
+        "todas": [
+          {
+            "campo": "facturador_electronico",
+            "en": [
+              "si"
+            ]
+          }
+        ],
+        "alguna": [
+          {
+            "campo": "declara_iva",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "declara_f29",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "tiene_trabajadores",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "paga_honorarios",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "regimen",
+            "en": [
+              "14A",
+              "14D3",
+              "14D8"
+            ]
+          }
+        ]
+      },
+      "estado": "verificado",
+      "fuente_url": "https://www.sii.cl/portales/mipyme/f29/",
+      "nota": "Si el F29 no se paga por internet rige el día 12. El beneficio consta en la cartola tributaria. Segunda categoría con boleta de honorarios electrónica: marcar facturador_electronico = si."
+    },
+    {
+      "id": "cotizaciones_declaracion",
+      "nombre": "Cotizaciones previsionales: declaración y pago (plazo general)",
+      "organismo": "Previred / instituciones previsionales",
+      "norma": "DL 3.500 de 1980, art. 19",
+      "periodicidad": "mensual",
+      "parametro_dia": "cotizaciones_dia_declaracion",
+      "corrimiento": "habil_siguiente",
+      "condicion": {
+        "todas": [
+          {
+            "campo": "tiene_trabajadores",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "pago_electronico_previred",
+            "en": [
+              "no"
+            ]
+          }
+        ]
+      },
+      "estado": "verificado",
+      "fuente_url": "https://www.spensiones.cl/portal/institucional/594/w3-article-2728.html",
+      "nota": ""
+    },
+    {
+      "id": "cotizaciones_pago_electronico",
+      "nombre": "Cotizaciones previsionales: declaración y pago electrónico",
+      "organismo": "Previred / instituciones previsionales",
+      "norma": "DL 3.500 de 1980, art. 19 (plazo extendido para medio electrónico)",
+      "periodicidad": "mensual",
+      "parametro_dia": "cotizaciones_dia_pago_electronico",
+      "corrimiento": "ninguno",
+      "condicion": {
+        "todas": [
+          {
+            "campo": "tiene_trabajadores",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "pago_electronico_previred",
+            "en": [
+              "si"
+            ]
+          }
+        ]
+      },
+      "estado": "verificado",
+      "fuente_url": "https://www.spensiones.cl/portal/institucional/594/w3-article-2728.html",
+      "nota": "No se corre aunque caiga en sábado, domingo o festivo. Confirmar el calendario mensual de Previred."
+    },
+    {
+      "id": "lre",
+      "nombre": "Libro de Remuneraciones Electrónico (LRE) en Mi DT",
+      "organismo": "Dirección del Trabajo",
+      "norma": "Código del Trabajo, art. 62",
+      "periodicidad": "mensual",
+      "parametro_dia": "lre_dia",
+      "corrimiento": "ninguno",
+      "condicion": {
+        "todas": [
+          {
+            "campo": "tiene_trabajadores",
+            "en": [
+              "si"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.dt.gob.cl/portal/1626/articles-119843_recurso_3.pdf",
+      "nota": "Sin corrimiento: no se confirmó prórroga por día inhábil. El art. 62 del Código del Trabajo obliga al libro de remuneraciones a empleadores con cinco o más trabajadores; confirmar si el cliente está obligado."
+    },
+    {
+      "id": "f22",
+      "nombre": "F22: declaración anual de impuesto a la renta",
+      "organismo": "SII",
+      "norma": "DL 824 de 1974 (LIR), art. 65 y 69",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "f22_at2027"
+      },
+      "corrimiento": "habil_siguiente",
+      "ventana_busqueda": {
+        "desde": "04-01",
+        "hasta": "05-31"
+      },
+      "condicion": {},
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf",
+      "nota": "Aplica a todos los clientes de la cartera; los propietarios personas naturales declaran además su propio F22."
+    },
+    {
+      "id": "dj_1887",
+      "nombre": "DJ 1887: sueldos y rentas del art. 42 N° 1",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1887_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "tiene_trabajadores",
+            "en": [
+              "si"
+            ]
+          }
+        ]
+      },
+      "estado": "verificado",
+      "fuente_url": "https://www.sii.cl/pagina/juradas/operaciones/anexoc/insf1887.html",
+      "nota": ""
+    },
+    {
+      "id": "dj_1879",
+      "nombre": "DJ 1879: retenciones sobre honorarios (art. 42 N° 2)",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1879_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "paga_honorarios",
+            "en": [
+              "si"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "nota": "A quién aplica: no se abrió el instructivo vigente del formulario."
+    },
+    {
+      "id": "dj_1947_pn",
+      "nombre": "DJ 1947: base imponible, créditos y PPM (Pro Pyme Transparente), propietarios personas naturales",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1947_pn_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "14D8"
+            ]
+          },
+          {
+            "campo": "propietarios",
+            "en": [
+              "personas_naturales"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/destacados/renta/2025/principales_djs_regimen_tributario_2025.html",
+      "nota": "Solo régimen transparente (14 D N° 8), según el SII. No se presenta si no hay base imponible, créditos ni PPM que asignar ni retiros en el año. Empresario individual: ver nota del parámetro."
+    },
+    {
+      "id": "dj_1947_otros",
+      "nombre": "DJ 1947: base imponible, créditos y PPM (Pro Pyme Transparente), otros propietarios",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1947_otros_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "14D8"
+            ]
+          },
+          {
+            "campo": "propietarios",
+            "en": [
+              "con_personas_juridicas"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "nota": "El régimen transparente exige propietarios contribuyentes de impuestos finales: un cliente 14D8 con personas jurídicas es, en principio, una ficha por revisar."
+    },
+    {
+      "id": "dj_1948_pn",
+      "nombre": "DJ 1948: retiros, remesas y dividendos, propietarios personas naturales",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1948_pn_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "14A",
+              "14D3"
+            ]
+          },
+          {
+            "campo": "hace_retiros",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "propietarios",
+            "en": [
+              "personas_naturales"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/declaraciones_juradas/suplemento/2024/instruccionesDJ1948.pdf",
+      "nota": "También obliga si hay retiros en exceso acumulados, aunque no haya retiros en el año: marcar hace_retiros = si."
+    },
+    {
+      "id": "dj_1948_otros",
+      "nombre": "DJ 1948: retiros, remesas y dividendos, otros propietarios",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1948_otros_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "14A",
+              "14D3"
+            ]
+          },
+          {
+            "campo": "hace_retiros",
+            "en": [
+              "si"
+            ]
+          },
+          {
+            "campo": "propietarios",
+            "en": [
+              "con_personas_juridicas"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "nota": ""
+    },
+    {
+      "id": "dj_1943",
+      "nombre": "DJ 1943: renta presunta y contabilidad simplificada",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1943_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "PRESUNTA"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/declaraciones_juradas/suplemento/2019/instruccionesDJ1943.pdf",
+      "nota": ""
+    },
+    {
+      "id": "dj_1847",
+      "nombre": "DJ 1847: balance de ocho columnas y otros antecedentes",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1847_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "14A"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/ayudas/ayudas_por_servicios/renta/2026/instrucciones_dj1847.pdf",
+      "nota": "Confirmar en el instructivo qué contribuyentes del 14 A quedan obligados."
+    },
+    {
+      "id": "dj_1926",
+      "nombre": "DJ 1926: base imponible de primera categoría y datos contables",
+      "organismo": "SII",
+      "norma": "Resolución anual del SII que fija plazos de DJ",
+      "periodicidad": "anual",
+      "fechas_por_anio": {
+        "2027": "dj_1926_at2027"
+      },
+      "corrimiento": "ninguno",
+      "ventana_busqueda": {
+        "desde": "02-01",
+        "hasta": "07-31"
+      },
+      "condicion": {
+        "todas": [
+          {
+            "campo": "regimen",
+            "en": [
+              "14A"
+            ]
+          }
+        ]
+      },
+      "estado": "por_verificar",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso135.pdf",
+      "nota": "Aplicación y vigencia del formulario no confirmadas hoy en fuente oficial."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_rotulo": "CLIENTE FICTICIO DE DEMOSTRACIÓN. Ningún dato corresponde a un contribuyente real.",
+  "rut": "76.543.210-3",
+  "razon_social": "Comercial Demo SpA",
+  "regimen": "14D3",
+  "cuentas": {
+    "banco": "1102"
+  },
+  "insumos_esperados": [
+    "rcv_ventas",
+    "rcv_compras",
+    "cartola",
+    "diario_manual",
+    "trabajadores",
+    "indicadores",
+    "honorarios_recibidas",
+    "activos"
+  ],
+  "asientos_automaticos": {
+    "rcv": true,
+    "remuneraciones": true,
+    "honorarios": true,
+    "activo_fijo": true
+  }
+}

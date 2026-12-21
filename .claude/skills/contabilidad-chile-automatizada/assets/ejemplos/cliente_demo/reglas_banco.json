@@ -1,0 +1,10 @@
+{
+  "reglas": [
+    {
+      "patron": "COMISION",
+      "cuenta": "5208",
+      "tipo": "cargo",
+      "glosa": "Comisión bancaria"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+rut;razon_social;regimen;tiene_trabajadores;paga_honorarios;declara_iva;facturador_electronico;pago_electronico_previred;hace_retiros;propietarios;declara_f29
+76.543.210-3;Comercial Los Aromos SpA;14D3;si;si;si;si;si;si;personas_naturales;
+77.123.456-9;Servicios Ñandú Limitada;14D8;si;no;si;si;si;no;personas_naturales;
+76.987.654-5;Inversiones Cerro Alto S.A.;14A;si;si;si;si;si;si;con_personas_juridicas;
+15.432.876-9;Agrícola Pérez Rojas (persona natural);presunta;no;no;si;no;;no;personas_naturales;
+78.456.123-2;Transportes El Quillay EIRL;14D3;si;no;si;no;no;no;personas_naturales;
+13.579.246-2;Rosa Fuentes Tapia (profesional independiente);segunda;no;no;no;no;;no;personas_naturales;si

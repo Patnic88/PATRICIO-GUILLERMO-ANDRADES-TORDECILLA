@@ -1,0 +1,28 @@
+{
+  "_rotulo": "VALORES FICTICIOS DE EJEMPLO. No corresponden a ningún mes real. Antes de liquidar, reemplace cada valor por el del período, tomado de los Indicadores Previsionales de Previred (previred.com) y de sii.cl (UTM), y anote la fuente en 'fuente'.",
+  "periodo": "2026-11",
+  "fuente": "FICTICIO DE EJEMPLO (reemplazar por: Indicadores Previsionales Previred del mes, fecha de consulta)",
+  "uf": 40000,
+  "utm": 70000,
+  "sueldo_minimo": 500000,
+  "tope_imponible_afp_uf": 90,
+  "tope_imponible_afc_uf": 135,
+  "tasa_sis": 0.015,
+  "tasa_mutual": 0.0093,
+  "tasas_afp": {
+    "capital": 0.11,
+    "habitat": 0.112,
+    "modelo": 0.105
+  },
+  "_ayuda": {
+    "uf": "UF del último día del mes de las remuneraciones (la que usa Previred para los topes).",
+    "utm": "UTM del mes de pago de las remuneraciones.",
+    "sueldo_minimo": "Ingreso mínimo mensual vigente (trabajadores de 18 a 65 años).",
+    "tope_imponible_afp_uf": "Tope imponible mensual para AFP, salud y Ley 16.744, en UF.",
+    "tope_imponible_afc_uf": "Tope imponible mensual del seguro de cesantía, en UF.",
+    "tasa_sis": "Proporción. Solo se usa en períodos en que el SIS se paga aparte (antes de agosto de 2026).",
+    "tasa_mutual": "Proporción. Tasa total del empleador para la Ley 16.744 (básica más adicional diferenciada y otras que informe su mutual o el ISL).",
+    "tasas_afp": "Proporción total de cargo del trabajador por AFP (cotización obligatoria más comisión).",
+    "cotizacion_empleador": "Opcional. {\"cuenta_individual\": 0.001, \"seguro_social\": 0.034, \"incluye_sis\": true} sustituye el tramo de parametros/remuneraciones.json."
+  }
+}

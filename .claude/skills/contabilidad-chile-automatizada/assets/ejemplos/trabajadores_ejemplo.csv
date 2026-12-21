@@ -1,0 +1,5 @@
+RUT;Nombre;Sueldo base;Días trabajados;Horas extra;Jornada semanal;Bonos imponibles;Gratificación;Colación;Movilización;Asignación familiar;Tipo contrato;AFP;Salud;Plan isapre UF;APV;APV régimen;Anticipos;Otros descuentos
+11.111.111-1;Ana Ejemplo Uno;800.000;30;;;;art50;50.000;40.000;;Indefinido;Capital;Fonasa;;;;;
+22.222.222-2;Bruno Ejemplo Dos;5.000.000;30;;;500.000;no;;;;Plazo fijo;Modelo;Isapre Ficticia;7;100.000;B;300.000;
+;;;;;;;;;;;;;;;;;;
+12.345.678-5;Carla Ejemplo Tres;600.000;20;10;42;;art50;;;20.000;Indefinido;AFP Capital;FONASA;;;;;

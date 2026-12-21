@@ -1,0 +1,252 @@
+{
+  "area": "renta",
+  "actualizado_el": "2026-12-21",
+  "descripcion": "Tasas y límites del impuesto a la renta por año comercial (AC). El año tributario (AT) es el siguiente al comercial. UF, UTM, UTA y la escala del IGC no se fijan aquí: se piden por período.",
+  "parametros": {
+    "tasa_idpc_14a_ac2026": {
+      "valor": 0.27,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 20",
+      "fuente_url": "https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/primera_categoria/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Tasa general 27% para el año comercial 2026 (AT 2027): según el SII, la rebaja gradual de la Ley 21.850 (de 27% a 23%) parte en el AT 2028."
+    },
+    "tasa_idpc_14a_ac2027": {
+      "valor": 0.255,
+      "unidad": "proporción",
+      "norma": "Ley 21.850 (D.O. 17-10-2026), artículo sexto transitorio; DL 824 de 1974, art. 20",
+      "fuente_url": "https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/primera_categoria/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "El SII informa 25,5% para el AT 2028 (año comercial 2027). El extracto de LeyChile obtenido solo muestra los tramos de 2028 y 2029: confirmar el 25,5% en el texto de la ley antes del cierre 2027."
+    },
+    "tasa_idpc_14a_ac2028": {
+      "valor": 0.24,
+      "unidad": "proporción",
+      "norma": "Ley 21.850 (D.O. 17-10-2026), artículo sexto transitorio; DL 824 de 1974, art. 20",
+      "fuente_url": "https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/primera_categoria/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: 24% para el AT 2029. LeyChile (art. sexto transitorio): 24% para rentas del año comercial 2028. Coinciden."
+    },
+    "tasa_idpc_14a_ac2029": {
+      "valor": 0.23,
+      "unidad": "proporción",
+      "norma": "Ley 21.850 (D.O. 17-10-2026), artículo sexto transitorio; DL 824 de 1974, art. 20",
+      "fuente_url": "https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/primera_categoria/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: 23% desde el AT 2030. LeyChile (art. sexto transitorio): 23% a contar del año comercial 2029. Coinciden."
+    },
+    "tasa_idpc_14d3_ac2026": {
+      "valor": 0.125,
+      "unidad": "proporción",
+      "norma": "Ley 21.755, art. 25 (rebaja transitoria Pro Pyme); DL 824 de 1974, arts. 14 letra D) N° 3 y 20",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2025/circu53.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Rebaja del art. 25 de la Ley 21.755, condicionada a que al cierre del ejercicio rija el porcentaje de cotización del art. cuarto transitorio de la Ley 21.735 (Circular SII N° 53 de 2025: 1% en 2025, 3,5% en 2026, 4,25% en 2027 y 5% en 2028). Si la condición no se cumple, rige la tasa permanente de 25%. [VERIFICAR: que el porcentaje del año estaba vigente al 31 de diciembre, antes de aplicar la tasa]."
+    },
+    "tasa_idpc_14d3_ac2027": {
+      "valor": 0.125,
+      "unidad": "proporción",
+      "norma": "Ley 21.755, art. 25 (rebaja transitoria Pro Pyme); DL 824 de 1974, arts. 14 letra D) N° 3 y 20",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2025/circu53.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Rebaja del art. 25 de la Ley 21.755, condicionada a que al cierre del ejercicio rija el porcentaje de cotización del art. cuarto transitorio de la Ley 21.735 (Circular SII N° 53 de 2025: 1% en 2025, 3,5% en 2026, 4,25% en 2027 y 5% en 2028). Si la condición no se cumple, rige la tasa permanente de 25%. [VERIFICAR: que el porcentaje del año estaba vigente al 31 de diciembre, antes de aplicar la tasa]."
+    },
+    "tasa_idpc_14d3_ac2028": {
+      "valor": 0.15,
+      "unidad": "proporción",
+      "norma": "Ley 21.755, art. 25 (rebaja transitoria Pro Pyme); DL 824 de 1974, arts. 14 letra D) N° 3 y 20",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2025/circu53.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Rebaja del art. 25 de la Ley 21.755, condicionada a que al cierre del ejercicio rija el porcentaje de cotización del art. cuarto transitorio de la Ley 21.735 (Circular SII N° 53 de 2025: 1% en 2025, 3,5% en 2026, 4,25% en 2027 y 5% en 2028). Si la condición no se cumple, rige la tasa permanente de 25%. [VERIFICAR: que el porcentaje del año estaba vigente al 31 de diciembre, antes de aplicar la tasa]. La Ley 21.755 no fijó PPM rebajado para 2028 (SII)."
+    },
+    "tasa_idpc_14d3_permanente": {
+      "valor": 0.25,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 20 (tasa del régimen Pro Pyme)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2025/circu53.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Circular SII N° 53 de 2025: la tasa permanente del régimen Pro Pyme es 25%. Es la que rige si no se cumple la condición de la rebaja transitoria. Desde el año comercial 2029 la tasa aplicable tras la Ley 21.850 no está confirmada (fuentes secundarias indican 23%): ver tasa_idpc_14d3_ac2029."
+    },
+    "tasa_idpc_14d8": {
+      "valor": 0,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 8",
+      "fuente_url": "https://www.sii.cl/destacados/renta/2026/intermediarios/regimenes_tributarios/",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "La empresa queda liberada del IDPC; la base imponible tributa con impuestos finales de los propietarios en el mismo ejercicio."
+    },
+    "ppm_14d3_tasa_ingresos_hasta_umbral": {
+      "valor": 0.0025,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 3 [VERIFICAR: letra exacta en LeyChile]",
+      "fuente_url": "https://www.sii.cl/destacados/modernizacion/tipos_regimenes_mt.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Tasa permanente (el SII la cita como 0,25% al informar que la Ley 21.850 la baja a 0,23% desde el 01-01-2029). También rige en el ejercicio de inicio de actividades [VERIFICAR]."
+    },
+    "ppm_14d3_tasa_ingresos_sobre_umbral": {
+      "valor": 0.005,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 3 [VERIFICAR: letra exacta en LeyChile]",
+      "fuente_url": "https://www.sii.cl/destacados/modernizacion/tipos_regimenes_mt.html",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "0,5% no apareció literalmente en fuente oficial en la revisión del 2026-12-21; se infiere de la Circular SII N° 53 de 2025 (la tasa transitoria de 0,25% es la mitad de la permanente)."
+    },
+    "ppm_14d3_transitoria_hasta_umbral": {
+      "valor": 0.00125,
+      "unidad": "proporción",
+      "norma": "Ley 21.755, art. 25 (rebaja transitoria Pro Pyme); DL 824 de 1974, arts. 14 letra D) N° 3 y 20",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2025/circu53.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Circular SII N° 53 de 2025: rige para los PPM de ingresos percibidos desde agosto de 2025 hasta diciembre de 2027 (declarados en enero de 2028), solo para quienes se benefician de la rebaja de tasa. Rebaja del art. 25 de la Ley 21.755, condicionada a que al cierre del ejercicio rija el porcentaje de cotización del art. cuarto transitorio de la Ley 21.735 (Circular SII N° 53 de 2025: 1% en 2025, 3,5% en 2026, 4,25% en 2027 y 5% en 2028). Si la condición no se cumple, rige la tasa permanente de 25%. [VERIFICAR: que el porcentaje del año estaba vigente al 31 de diciembre, antes de aplicar la tasa].",
+      "vigencia_hasta": "2027-12-31"
+    },
+    "ppm_14d3_transitoria_sobre_umbral": {
+      "valor": 0.0025,
+      "unidad": "proporción",
+      "norma": "Ley 21.755, art. 25 (rebaja transitoria Pro Pyme); DL 824 de 1974, arts. 14 letra D) N° 3 y 20",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/circulares/2025/circu53.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Circular SII N° 53 de 2025: rige para los PPM de ingresos percibidos desde agosto de 2025 hasta diciembre de 2027 (declarados en enero de 2028), solo para quienes se benefician de la rebaja de tasa. Rebaja del art. 25 de la Ley 21.755, condicionada a que al cierre del ejercicio rija el porcentaje de cotización del art. cuarto transitorio de la Ley 21.735 (Circular SII N° 53 de 2025: 1% en 2025, 3,5% en 2026, 4,25% en 2027 y 5% en 2028). Si la condición no se cumple, rige la tasa permanente de 25%. [VERIFICAR: que el porcentaje del año estaba vigente al 31 de diciembre, antes de aplicar la tasa].",
+      "vigencia_hasta": "2027-12-31"
+    },
+    "ppm_umbral_ingresos_uf": {
+      "valor": 50000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 3 letra (k)",
+      "fuente_url": "https://www.sii.cl/destacados/modernizacion/tipos_regimenes_mt.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Ingresos brutos del giro del año anterior."
+    },
+    "ppm_14d8_tasa_hasta_umbral": {
+      "valor": 0.002,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 8",
+      "fuente_url": "https://www.sii.cl/destacados/modernizacion/tipos_regimenes_mt.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: 0,2% en el año de inicio y cuando los ingresos brutos del giro del año anterior no superan 50.000 UF. [VERIFICAR: si la rebaja transitoria de la Ley 21.755 alcanza al régimen transparente; la ley la liga a quienes se benefician de la rebaja de IDPC]."
+    },
+    "ppm_14d8_tasa_sobre_umbral": {
+      "valor": 0.005,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 8",
+      "fuente_url": "https://www.sii.cl/destacados/modernizacion/tipos_regimenes_mt.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": ""
+    },
+    "propyme_capital_efectivo_inicial_max_uf": {
+      "valor": 85000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 1",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7530.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Capital efectivo máximo al inicio de actividades."
+    },
+    "propyme_promedio_ingresos_max_uf": {
+      "valor": 75000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 1",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7530.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: promedio anual de ingresos brutos del giro de los tres ejercicios anteriores no superior a 75.000 UF (se suman los de relacionadas). Puede excederse por una vez, con el tope de propyme_ingreso_anual_max_uf."
+    },
+    "propyme_ingreso_anual_max_uf": {
+      "valor": 85000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 1",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7530.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: los ingresos brutos de cualquiera de esos tres ejercicios, considerado aisladamente, no pueden exceder de 85.000 UF."
+    },
+    "propyme_max_ingresos_rentas_pasivas": {
+      "valor": 0.35,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 14 letra D) N° 1",
+      "fuente_url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7530.htm",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: el conjunto de ingresos de las actividades del art. 20 N° 1 y N° 2 de la LIR, de contratos de asociación o cuentas en participación y de la tenencia de derechos sociales y acciones no puede exceder del 35% de los ingresos brutos del giro."
+    },
+    "presunta_limite_ventas_agricola_uf": {
+      "valor": 9000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 34",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/dl824.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "El texto de la LIR publicado por el SII muestra 9.000 UF (agrícola), 5.000 UF (transporte) y 17.000 UF (minería), sumando relacionadas. No se pudo confirmar que el art. 34 no haya cambiado con las leyes de 2024 a 2026: confirmar en LeyChile antes de usar."
+    },
+    "presunta_limite_ventas_transporte_uf": {
+      "valor": 5000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 34",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/dl824.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "El texto de la LIR publicado por el SII muestra 9.000 UF (agrícola), 5.000 UF (transporte) y 17.000 UF (minería), sumando relacionadas. No se pudo confirmar que el art. 34 no haya cambiado con las leyes de 2024 a 2026: confirmar en LeyChile antes de usar."
+    },
+    "presunta_limite_ventas_mineria_uf": {
+      "valor": 17000,
+      "unidad": "UF",
+      "norma": "DL 824 de 1974, art. 34",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/dl824.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "El texto de la LIR publicado por el SII muestra 9.000 UF (agrícola), 5.000 UF (transporte) y 17.000 UF (minería), sumando relacionadas. No se pudo confirmar que el art. 34 no haya cambiado con las leyes de 2024 a 2026: confirmar en LeyChile antes de usar."
+    },
+    "f22_plazo_general_mes_dia": {
+      "valor": "04-30",
+      "unidad": "MM-DD",
+      "norma": "DL 824 de 1974, art. 69",
+      "fuente_url": "https://www.sii.cl/ayudas/formularios/3094-form22-3097.html",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "SII: el F22 vence el 30 de abril de cada año, salvo las excepciones del art. 69 de la LIR. Las fechas operativas de cada Operación Renta están en parametros/calendario.json."
+    },
+    "tasa_retencion_honorarios": {
+      "valor": null,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 74 N° 2; Ley 21.133 (alza gradual)",
+      "fuente_url": "https://www.sii.cl",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "No se usa este parámetro: la tabla por año, verificada, está en parametros/honorarios.json (tasas_retencion) y es la que lee scripts/honorarios.py. Se deja en null para que nadie calcule con una tasa única."
+    },
+    "ppm_tasa_segunda_categoria": {
+      "valor": null,
+      "unidad": "proporción",
+      "norma": "DL 824 de 1974, art. 84 letra b)",
+      "fuente_url": "https://www.sii.cl",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Por año es igual a la tasa de retención de honorarios de parametros/honorarios.json (tasas_retencion); el código del F29 está en ese mismo archivo. [VERIFICAR: art. 84 letra b) LIR vigente en bcn.cl]."
+    },
+    "tasa_idpc_14d3_ac2029": {
+      "valor": null,
+      "unidad": "proporción",
+      "norma": "Ley 21.850 (D.O. 17-10-2026) [VERIFICAR: disposición que fija la tasa Pro Pyme desde 2029]",
+      "fuente_url": "https://www.bcn.cl/leychile/navegar?idNorma=1229250",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "Fuentes secundarias indican 23%; no confirmado en fuente oficial."
+    }
+  }
+}

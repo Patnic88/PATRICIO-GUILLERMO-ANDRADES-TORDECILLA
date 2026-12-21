@@ -1,0 +1,71 @@
+{
+  "area": "propyme_transparente",
+  "actualizado_el": "2026-12-21",
+  "descripcion": "Formato del Libro de Caja del régimen de transparencia tributaria (LIR art. 14 letra D N° 8). No contiene tasas. Lo confirmado proviene de extractos de sii.cl devueltos por el buscador el 2026-12-21; los PDF no se pudieron abrir completos.",
+  "parametros": {
+    "libro_caja_norma": {
+      "valor": "Resolución Exenta SII N° 14 de 2021, Anexo 4 (Libro de Caja); complementada por la Resolución Exenta SII N° 31 de 2021 (formato resumido diario voluntario, Anexo 4.1)",
+      "norma": "LIR (DL 824 de 1974, art. 1°), art. 14 letra D) N° 3 y N° 8; Res. Ex. SII N° 14 de 2021",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso14_anexo4.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "El extracto de sii.cl indica que el Libro de Caja lo llevan los contribuyentes del N° 8 de la letra D) del art. 14 y que quienes no están obligados al registro de compras y ventas llevan además un Libro de Ingresos y Egresos (Anexo 2). No se comprobó si hay resoluciones posteriores que la modifiquen: revisar en sii.cl antes del cierre anual."
+    },
+    "libro_caja_tipos_operacion": {
+      "valor": {"saldo_inicial": 0, "ingreso": 1, "egreso": 2},
+      "norma": "Res. Ex. SII N° 14 de 2021, Anexo 4, columna C2",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso14_anexo4.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "C2: saldo inicial = 0, flujo de ingreso = 1, flujo de egreso = 2."
+    },
+    "libro_caja_columnas": {
+      "valor": {
+        "C1": "N° correlativo",
+        "C2": "Tipo de operación",
+        "C3": "N° de documento",
+        "C4": "Tipo de documento",
+        "C5": "RUT emisor",
+        "C6": "Fecha de operación",
+        "C7": "Glosa de operación",
+        "C8": "Monto total flujo de ingreso o egreso",
+        "C9": "Monto que afecta la base imponible"
+      },
+      "norma": "Res. Ex. SII N° 14 de 2021, Anexo 4, columnas C1 a C9",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso14_anexo4.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Orden y contenido de C1 a C9 según el extracto de sii.cl; el rótulo literal de cada encabezado no se pudo leer en el PDF. C9: en una factura con IVA se registra el valor neto; es cero si el flujo no afecta la base (por ejemplo, un préstamo bancario)."
+    },
+    "libro_caja_totales": {
+      "valor": {
+        "C10": "Total de flujos de ingreso del período, incluido el saldo inicial (operaciones tipo 0 y 1)",
+        "C11": "Total de flujos de egreso del período (operaciones tipo 2)",
+        "C12": "Saldo de flujo de caja (C10 menos C11)",
+        "C13": "Total de ingresos que aumentan la base imponible (suma de C9 de los ingresos)",
+        "C14": "Total de egresos que disminuyen la base imponible (suma de C9 de los egresos)"
+      },
+      "norma": "Res. Ex. SII N° 14 de 2021, Anexo 4, totales C10 a C14",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso14_anexo4.pdf",
+      "verificado_el": "2026-12-21",
+      "estado": "verificado",
+      "nota": "Definiciones según el extracto de sii.cl."
+    },
+    "libro_caja_total_c15": {
+      "valor": "Resultado neto (C13 menos C14)",
+      "norma": "Res. Ex. SII N° 14 de 2021, Anexo 4, total C15",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso14_anexo4.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "El extracto obtenido no muestra la instrucción de C15; se asume que es el resultado neto de C13 y C14. Abrir el Anexo 4 y confirmar."
+    },
+    "libro_caja_codigos_tipo_documento": {
+      "valor": null,
+      "norma": "Res. Ex. SII N° 14 de 2021, Anexo 4, columna C4 (tabla de tipos de documento)",
+      "fuente_url": "https://www.sii.cl/normativa_legislacion/resoluciones/2021/reso14_anexo4.pdf",
+      "verificado_el": null,
+      "estado": "por_verificar",
+      "nota": "No se pudo leer la tabla de códigos de C4. El script deja en C4 el código de tipo de documento del RCV (33, 34, 61, etc.) o el texto que informe el usuario; conviértalos a la tabla del Anexo 4 antes de usar el libro frente al SII."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+fecha;tipo;glosa;monto;monto_base;afecta_base;concepto;documento;tipo_doc;rut
+30/11/2026;egreso;Remuneraciones líquidas noviembre;800000;;si;remuneraciones;;;
+12/11/2026;egreso;Pago F29 octubre (IVA);250000;;no;impuestos;;;
+03/11/2026;ingreso;Préstamo bancario;1000000;0;;financiamiento;;;
+20/11/2026;egreso;Retiro del socio;400000;;no;retiros;;;
